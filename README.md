@@ -52,38 +52,53 @@ All accounts use the password `password123`.
 
 ## Project structure
 
+This is exactly what the VS Code sidebar shows, in the same order (folders first, then files, A to Z).
+
 ```
 streamflix/
-├── docker-compose.yml       starts the database, API, frontend and phpMyAdmin
-├── api/                     Symfony (PHP) backend
-│   ├── src/
-│   │   ├── Controller/      API endpoints (receive requests, return JSON)
-│   │   ├── Service/         business logic; Interface/ holds the interfaces
-│   │   ├── Repository/      database queries
-│   │   ├── Entity/          database tables as PHP classes
-│   │   └── Enum/            fixed lists of values (title type, token type, ...)
+├── .vscode/                    editor settings (hides files you never edit, see below)
+├── api/                        Symfony (PHP) backend
+│   ├── config/                 Symfony settings
+│   │   ├── packages/           settings per package (security, database, mail, ...)
+│   │   ├── routes.yaml         tells Symfony to find routes in src/Controller
+│   │   └── services.yaml       how services get their dependencies
 │   ├── database/
-│   │   ├── migrations/      database schema changes
-│   │   └── seed.sql         test data, loaded on first start
-│   ├── tests/               Unit/ and Functional/ tests
-│   ├── config/              Symfony settings (security, database, services)
-│   ├── docker/              Dockerfile and the script that runs when the container starts
-│   ├── .env                 settings and keys the API reads (.env.test for tests)
-│   ├── composer.json        PHP packages the API uses
-│   └── phpunit.xml.dist     test settings
-└── frontend/                React app (Vite)
-    ├── src/
-    │   ├── pages/           one file per screen
-    │   ├── components/      shared pieces (header, rows, banner); ui/ has buttons and inputs
-    │   ├── api/client.ts    the one place that calls the API
-    │   └── context/         login state shared across pages
-    ├── docker/              Dockerfile for the frontend container
-    ├── index.html           the page the app loads into
-    ├── package.json         JavaScript packages the app uses
-    └── vite.config.js       dev server settings
+│   │   ├── migrations/         database schema changes
+│   │   └── seed.sql            test data, loaded on first start
+│   ├── docker/                 Dockerfile, its ignore list, and entrypoint.sh (runs at start)
+│   ├── src/
+│   │   ├── Controller/         API endpoints (receive requests, return JSON)
+│   │   ├── Entity/             database tables as PHP classes
+│   │   ├── Enum/               fixed lists of values (title type, token type, ...)
+│   │   ├── Repository/         database queries
+│   │   └── Service/            business logic; Interface/ holds the interfaces
+│   ├── tests/
+│   │   ├── Functional/         tests that call the API endpoints
+│   │   ├── Unit/               tests for single services
+│   │   └── bootstrap.php       test setup
+│   ├── .env                    settings and keys the API reads
+│   ├── .env.test               extra settings used only when running tests
+│   ├── composer.json           PHP packages the API uses
+│   └── phpunit.xml.dist        test settings
+├── frontend/                   React app (Vite)
+│   ├── docker/                 Dockerfile and its ignore list for the frontend
+│   ├── src/
+│   │   ├── api/client.ts       the one place that calls the API
+│   │   ├── components/         shared pieces (header, rows, banner); ui/ has buttons and inputs
+│   │   ├── context/            login state shared across pages
+│   │   ├── pages/              one file per screen
+│   │   ├── App.tsx             the routes: which page shows for which URL
+│   │   ├── index.css           all styling
+│   │   └── main.tsx            starts the app
+│   ├── index.html              the page the app loads into
+│   ├── package.json            JavaScript packages the app uses
+│   └── vite.config.js          dev server settings
+├── .gitignore                  files git leaves out
+├── docker-compose.yml          starts the database, API, frontend and phpMyAdmin
+└── README.md
 ```
 
-`.vscode/settings.json` hides files you never edit from the VS Code sidebar: installed packages (`vendor/`, `node_modules/`), caches (`var/`), lock files and Symfony framework files. They still exist and the app needs them. To show one again, remove its line from that file.
+`.vscode/settings.json` hides files you never edit from the sidebar: installed packages (`vendor/`, `node_modules/`), caches (`var/`), lock files, the generated JWT keys and Symfony framework files (`bin/`, `public/`, `Kernel.php`, ...). They still exist and the app needs them. To show one again, remove its line from that file.
 
 ## Troubleshooting
 

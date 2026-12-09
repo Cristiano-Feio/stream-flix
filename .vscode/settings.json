@@ -2,6 +2,9 @@
   // Hide installed packages, caches and lock files from the file explorer.
   // They are still there and still used; you just never need to edit them.
   // Remove a line here to show that file or folder again.
+  // Folders first, then files, A to Z (the order the README's project structure uses)
+  "explorer.sortOrder": "default",
+
   "files.exclude": {
     "**/.DS_Store": true,
     "**/node_modules": true,
@@ -17,6 +20,7 @@
     "api/config/reference.php": true,
     "api/config/bundles.php": true,
     "api/config/routes": true,
+    "api/config/jwt": true,
     "api/src/Kernel.php": true
   }
 }
