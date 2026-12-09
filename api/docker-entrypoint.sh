@@ -7,9 +7,12 @@ set +e
 echo "Starting API container..."
 
 # 1. PHP dependencies (vendor/ is not in git, so a fresh clone needs this)
-if [ ! -f vendor/autoload.php ]; then
+if [ ! -f vendor/autoload_runtime.php ]; then
     echo "Installing PHP dependencies (first start, takes a few minutes)..."
     composer install --no-interaction --prefer-dist --no-progress
+    if [ ! -f vendor/autoload_runtime.php ]; then
+        echo "ERROR: composer install failed - see the messages above."
+    fi
 else
     echo "PHP dependencies already installed."
 fi
