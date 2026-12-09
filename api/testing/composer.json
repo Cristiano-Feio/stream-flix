@@ -1,0 +1,6 @@
+{
+    "name": "gebruiker/testing",
+    "require": {
+        "phpunit/phpunit": "^11.5"
+    }
+}

@@ -1,0 +1,81 @@
+# Start everything with:  docker compose up --build
+# Frontend   http://localhost:5173
+# API        http://localhost:8081/api
+# phpMyAdmin http://localhost:8080
+# Database   localhost:3307 (DBeaver / DataGrip)
+
+x-db-credentials: &db-credentials
+  MARIADB_DATABASE: streamflixDB
+  MARIADB_USER: SDB_usr
+  MARIADB_PASSWORD: SDB_secretpwd
+
+services:
+  db:
+    image: mariadb:11.4
+    container_name: DataBase
+    restart: unless-stopped
+    environment:
+      <<: *db-credentials
+      MARIADB_ROOT_PASSWORD: blueL0ck11
+    ports:
+      - "3307:3306"   # 3307 on your machine, so it never clashes with a local MySQL
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile.php
+    container_name: PHP
+    restart: unless-stopped
+    working_dir: /var/www/html
+    environment:
+      <<: *db-credentials
+      DATABASE_URL: "mysql://SDB_usr:SDB_secretpwd@db:3306/streamflixDB?serverVersion=11.4.0-MariaDB&charset=utf8mb4"
+      TMDB_API_KEY: "7c9ca44cccc804f7b977e90ba8c98d8a"
+    volumes:
+      - ./api:/var/www/html
+    ports:
+      - "8081:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost/api/openapi.json"]
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: Frontend
+    restart: unless-stopped
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules   # keep the container's own node_modules
+    ports:
+      - "5173:5173"
+    depends_on:
+      - php
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: phpmyadmin
+    restart: unless-stopped
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+
+volumes:
+  db_data:

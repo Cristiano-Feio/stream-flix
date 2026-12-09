@@ -1,0 +1,3 @@
+api_doc:
+    resource: '@NelmioApiDocBundle/config/routing/swaggerui.php'
+    prefix: /api/doc

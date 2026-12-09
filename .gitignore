@@ -1,0 +1,20 @@
+# Mac
+.DS_Store
+
+# Leftover files in the root folder (the real ones are in api/ and frontend/)
+/vendor/
+/composer.json
+/composer.lock
+/package-lock.json
+
+# Dependencies and build output
+node_modules/
+api/vendor/
+api/var/
+frontend/dist/
+
+# Secrets and local settings
+api/config/jwt/*.pem
+api/.env.local
+api/.env.backup
+api/.phpunit.result.cache

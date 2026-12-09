@@ -1,0 +1,49 @@
+# services:
+#     _defaults:
+#         autowire: true
+#         autoconfigure: true
+
+#     App\:
+#         resource: '../src/'
+
+#     App\Service\TmdbClient:
+#         arguments:
+#             $tmdb_api_key: '%env(TMDB_API_KEY)%'
+
+# parameters:
+#   tmdb_api_key: '%env(TMDB_API_KEY)%'
+
+# services:
+#   App\Service\TmdbClient:
+#     arguments:
+#       $tmdbApiKey: '%tmdb_api_key%'
+
+# was getting error about tmdb_api_key parameter not existing
+# changed to use env variable instead
+
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  App\:
+    resource: '../src/'
+    exclude:
+      - '../src/DependencyInjection/'
+      - '../src/Entity/'
+      - '../src/Kernel.php'
+
+  # tmdb client needs api key from env
+  App\Service\TmdbClient:
+    arguments:
+      $tmdbApiKey: '%env(TMDB_API_KEY)%'
+  App\Service\PasswordRecoveryService:
+    arguments:
+        - '@App\Repository\PasswordRecoveryRepository'
+        - '@App\Repository\UserAccountRepository'
+        - '@App\Service\TokenService'
+        - '@App\Service\EmailService'
+        - '@doctrine.orm.entity_manager'
+  App\Service\ResponseFormatterService:
+    autowire: true
+    autoconfigure: true
