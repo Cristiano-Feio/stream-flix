@@ -1,13 +1,21 @@
-# Mac
+# Mac / editors
 .DS_Store
+.idea/
+.vscode/*
+!.vscode/settings.json
 
-# Dependencies and build output
+# Installed packages (Docker installs these)
 node_modules/
 api/vendor/
+
+# Generated files
 api/var/
+api/public/bundles/
+api/.phpunit.cache/
+api/.phpunit.result.cache
 frontend/dist/
 
-# Secrets and local settings
+# Secrets and local overrides
 api/config/jwt/*.pem
 api/.env.local
-api/.phpunit.result.cache
+api/.env.*.local

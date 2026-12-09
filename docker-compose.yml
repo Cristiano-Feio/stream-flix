@@ -30,6 +30,7 @@ services:
   php:
     build:
       context: ./api
+      dockerfile: docker/Dockerfile
     container_name: PHP
     restart: unless-stopped
     working_dir: /var/www/html
@@ -54,6 +55,7 @@ services:
   frontend:
     build:
       context: ./frontend
+      dockerfile: docker/Dockerfile
     container_name: Frontend
     restart: unless-stopped
     volumes:

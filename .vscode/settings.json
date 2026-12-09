@@ -1,0 +1,22 @@
+{
+  // Hide installed packages, caches and lock files from the file explorer.
+  // They are still there and still used; you just never need to edit them.
+  // Remove a line here to show that file or folder again.
+  "files.exclude": {
+    "**/.DS_Store": true,
+    "**/node_modules": true,
+    "**/package-lock.json": true,
+    "api/vendor": true,
+    "api/var": true,
+    "api/bin": true,
+    "api/public": true,
+    "api/composer.lock": true,
+    "api/symfony.lock": true,
+    "api/.env.local": true,
+    "api/.phpunit.result.cache": true,
+    "api/config/reference.php": true,
+    "api/config/bundles.php": true,
+    "api/config/routes": true,
+    "api/src/Kernel.php": true
+  }
+}

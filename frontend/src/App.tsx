@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from 'react-router-dom';
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
-import { ProfileSelection } from "./pages/ProfileSelection";
+import { ProfileSelection } from "./pages/ProfileSelectionPage";
 import { LoginPage } from "./pages/LoginPage";
 import { HomePage } from "./pages/HomePage";
 import { TVShowsPage } from "./pages/TVShowsPage";
