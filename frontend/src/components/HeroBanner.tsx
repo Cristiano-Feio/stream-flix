@@ -1,7 +1,7 @@
 import React from "react";
 import { Play, Info } from "lucide-react";
 import { Button } from "./ui/button";
-import { ImageWithFallback } from "./figma/ImageWithFallback";
+import { ImageWithFallback } from "./ImageWithFallback";
 
 export function HeroBanner() {
   return (

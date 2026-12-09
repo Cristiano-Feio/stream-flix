@@ -1,7 +1,7 @@
 import React from "react";
 import { ChevronLeft, ChevronRight, Play, Plus, ThumbsUp } from "lucide-react";
 import { useRef, useState } from "react";
-import { ImageWithFallback } from "./figma/ImageWithFallback";
+import { ImageWithFallback } from "./ImageWithFallback";
 
 interface ContentItem {
   id: number;

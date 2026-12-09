@@ -3,7 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\Title;
-use App\Service\TmdbClient;
+use App\Service\Interface\TmdbClientInterface;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -19,7 +19,7 @@ class ExternalRatingController extends AbstractController
         int $id,
         Request $request,
         EntityManagerInterface $em,
-        TmdbClient $tmdbClient
+        TmdbClientInterface $tmdbClient
     ): JsonResponse {
         // handle OPTIONS for CORS
         if ($request->getMethod() === 'OPTIONS') {

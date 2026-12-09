@@ -20,6 +20,15 @@ That's it. The first start takes a few minutes: Docker downloads the images, ins
 | phpMyAdmin | http://localhost:8080 (user `SDB_usr`, password `SDB_secretpwd`) |
 | Database for DataGrip / DBeaver | host `localhost`, port `3307`, database `streamflixDB`, user `SDB_usr`, password `SDB_secretpwd` |
 
+### Project structure
+
+| Folder | What is in it |
+| --- | --- |
+| `api/` | Symfony API: `src/Controller`, `src/Service`, `src/Repository`, `src/Entity`, `migrations/`, `tests/`, `database/seed.sql` |
+| `frontend/` | React app: `src/pages`, `src/components`, `src/api`, `src/context` |
+| `docs/` | Diagrams, ERD, backup plan and other documentation |
+| `docker-compose.yml` | Starts database, API, frontend and phpMyAdmin |
+
 ### Test accounts
 
 | Email | Password | Notes |

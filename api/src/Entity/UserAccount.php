@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\UserAccountRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
@@ -37,7 +39,7 @@ class UserAccount implements UserInterface, PasswordAuthenticatedUserInterface
     /**
      * @var Collection<int, Profile>
      */
-    #[ORM\OneToMany(targetEntity: Profile::class, mappedBy: 'owner', orphanRemoval: true, cascade: ['persist'])]
+    #[ORM\OneToMany(targetEntity: Profile::class, mappedBy: 'account', orphanRemoval: true, cascade: ['persist'])]
     private Collection $profiles;
 
     public function __construct()
@@ -155,7 +157,7 @@ class UserAccount implements UserInterface, PasswordAuthenticatedUserInterface
     {
         if (!$this->profiles->contains($profile)) {
             $this->profiles->add($profile);
-            $profile->setOwner($this);
+            $profile->setAccount($this);
         }
 
         return $this;
@@ -164,8 +166,8 @@ class UserAccount implements UserInterface, PasswordAuthenticatedUserInterface
     public function removeProfile(Profile $profile): static
     {
         if ($this->profiles->removeElement($profile)) {
-            if ($profile->getOwner() === $this) {
-                $profile->setOwner(null);
+            if ($profile->getAccount() === $this) {
+                $profile->setAccount(null);
             }
         }
 

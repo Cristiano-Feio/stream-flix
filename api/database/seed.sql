@@ -57,15 +57,15 @@ ON DUPLICATE KEY UPDATE subscription_type=subscription_type;
 -- Password for all: "password123" (bcrypt hash)
 -- Hash generated with: password_hash('password123', PASSWORD_BCRYPT)
 -- ============================================
-INSERT INTO user_account (id, email, password_hash, is_verified, is_blocked) VALUES
-(1, 'alice@streamflix.com', '$2y$10$06MYy3PAdesQzLvj3qkfeuLVXpD4RVB8Ldhy6S7FrOeZ8V.wpOCTa', 1, 0),
-(2, 'bob@streamflix.com', '$2y$10$06MYy3PAdesQzLvj3qkfeuLVXpD4RVB8Ldhy6S7FrOeZ8V.wpOCTa', 1, 0),
-(3, 'charlie@streamflix.com', '$2y$10$06MYy3PAdesQzLvj3qkfeuLVXpD4RVB8Ldhy6S7FrOeZ8V.wpOCTa', 1, 0),
-(4, 'diana@streamflix.com', '$2y$10$06MYy3PAdesQzLvj3qkfeuLVXpD4RVB8Ldhy6S7FrOeZ8V.wpOCTa', 1, 0),
-(5, 'eve@streamflix.com', '$2y$10$06MYy3PAdesQzLvj3qkfeuLVXpD4RVB8Ldhy6S7FrOeZ8V.wpOCTa', 0, 0),
-(6, 'frank@streamflix.com', '$2y$10$06MYy3PAdesQzLvj3qkfeuLVXpD4RVB8Ldhy6S7FrOeZ8V.wpOCTa', 1, 0),
-(7, 'grace@streamflix.com', '$2y$10$06MYy3PAdesQzLvj3qkfeuLVXpD4RVB8Ldhy6S7FrOeZ8V.wpOCTa', 1, 0),
-(8, 'henry@streamflix.com', '$2y$10$06MYy3PAdesQzLvj3qkfeuLVXpD4RVB8Ldhy6S7FrOeZ8V.wpOCTa', 1, 1)
+INSERT INTO user_account (id, email, password_hash, roles, is_verified, is_blocked, created_at) VALUES
+(1, 'alice@streamflix.com', '$2y$10$06MYy3PAdesQzLvj3qkfeuLVXpD4RVB8Ldhy6S7FrOeZ8V.wpOCTa', '["ROLE_USER"]', 1, 0, NOW()),
+(2, 'bob@streamflix.com', '$2y$10$06MYy3PAdesQzLvj3qkfeuLVXpD4RVB8Ldhy6S7FrOeZ8V.wpOCTa', '["ROLE_USER"]', 1, 0, NOW()),
+(3, 'charlie@streamflix.com', '$2y$10$06MYy3PAdesQzLvj3qkfeuLVXpD4RVB8Ldhy6S7FrOeZ8V.wpOCTa', '["ROLE_USER"]', 1, 0, NOW()),
+(4, 'diana@streamflix.com', '$2y$10$06MYy3PAdesQzLvj3qkfeuLVXpD4RVB8Ldhy6S7FrOeZ8V.wpOCTa', '["ROLE_USER"]', 1, 0, NOW()),
+(5, 'eve@streamflix.com', '$2y$10$06MYy3PAdesQzLvj3qkfeuLVXpD4RVB8Ldhy6S7FrOeZ8V.wpOCTa', '["ROLE_USER"]', 0, 0, NOW()),
+(6, 'frank@streamflix.com', '$2y$10$06MYy3PAdesQzLvj3qkfeuLVXpD4RVB8Ldhy6S7FrOeZ8V.wpOCTa', '["ROLE_USER"]', 1, 0, NOW()),
+(7, 'grace@streamflix.com', '$2y$10$06MYy3PAdesQzLvj3qkfeuLVXpD4RVB8Ldhy6S7FrOeZ8V.wpOCTa', '["ROLE_USER"]', 1, 0, NOW()),
+(8, 'henry@streamflix.com', '$2y$10$06MYy3PAdesQzLvj3qkfeuLVXpD4RVB8Ldhy6S7FrOeZ8V.wpOCTa', '["ROLE_USER"]', 1, 1, NOW())
 ON DUPLICATE KEY UPDATE email=email;
 
 -- ============================================

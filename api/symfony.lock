@@ -47,7 +47,6 @@
             "config/packages/lexik_jwt_authentication.yaml"
         ]
     },
-<<<<<<< HEAD
     "nelmio/api-doc-bundle": {
         "version": "5.9",
         "recipe": {
@@ -84,8 +83,6 @@
             "./bin/phpunit"
         ]
     },
-=======
->>>>>>> 90a08aa083509293f65c476db409d5c2f94f2ea8
     "symfony/console": {
         "version": "7.4",
         "recipe": {
@@ -198,7 +195,6 @@
             "config/packages/security.yaml",
             "config/routes/security.yaml"
         ]
-<<<<<<< HEAD
     },
     "symfony/twig-bundle": {
         "version": "7.4",
@@ -224,7 +220,5 @@
         "files": [
             "config/packages/validator.yaml"
         ]
-=======
->>>>>>> 90a08aa083509293f65c476db409d5c2f94f2ea8
     }
 }

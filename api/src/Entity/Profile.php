@@ -23,10 +23,6 @@ class Profile
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $passwordHash = null;
 
-    #[ORM\ManyToOne(inversedBy: 'profiles')]
-    #[ORM\JoinColumn(nullable: false)]
-    private ?UserAccount $owner = null;
-
     /**
      * @var Collection<int, Watchlist>
      */

@@ -1,5 +1,5 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
-import { authAPI } from '../services/api';
+import { apiPost, TOKEN_KEY } from '../api/client';
 
 interface AuthContextType {
   user: any;
@@ -13,18 +13,17 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState(null);
-  const [token, setToken] = useState<string | null>(localStorage.getItem('token'));
+  const [token, setToken] = useState<string | null>(localStorage.getItem(TOKEN_KEY));
 
   const login = async (email: string, password: string) => {
-    const response = await authAPI.login({ email, password });
-    const { token, user } = response.data;
-    localStorage.setItem('token', token);
+    const { token, user } = await apiPost('/auth/login', { email, password });
+    localStorage.setItem(TOKEN_KEY, token);
     setToken(token);
     setUser(user);
   };
 
   const logout = () => {
-    localStorage.removeItem('token');
+    localStorage.removeItem(TOKEN_KEY);
     setToken(null);
     setUser(null);
   };

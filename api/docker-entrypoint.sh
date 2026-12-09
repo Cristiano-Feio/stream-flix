@@ -39,8 +39,10 @@ echo "Running migrations..."
 php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration
 
 # 5. Test data, only when the database is still empty
-USER_COUNT=$(php bin/console doctrine:query:sql "SELECT COUNT(*) AS c FROM user_account" 2>/dev/null | grep -o '[0-9]\+' | tail -1)
-USER_COUNT=${USER_COUNT:-0}
+USER_COUNT=$(mysql --skip-ssl -N -s -h db -u "$MARIADB_USER" -p"$MARIADB_PASSWORD" "$MARIADB_DATABASE" \
+    -e "SELECT COUNT(*) FROM user_account" 2>/dev/null)
+# empty or not a number (e.g. table missing) -> treat as 0
+case "$USER_COUNT" in ''|*[!0-9]*) USER_COUNT=0 ;; esac
 
 if [ "$USER_COUNT" -lt 1 ]; then
     echo "Loading seed data..."

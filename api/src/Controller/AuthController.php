@@ -4,7 +4,6 @@ namespace App\Controller;
 
 use App\Service\AuthService;
 use App\Entity\UserAccount;
-use App\Trait\ValidationTrait;
 use Lexik\Bundle\JWTAuthenticationBundle\Services\JWTTokenManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;

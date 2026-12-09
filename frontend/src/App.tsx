@@ -2,16 +2,16 @@ import { useState } from "react";
 import { useNavigate } from 'react-router-dom';
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
-import { ProfileSelection } from "./components/ProfileSelection";
-import { LoginPage } from "./components/LoginPage";
+import { ProfileSelection } from "./pages/ProfileSelection";
+import { LoginPage } from "./pages/LoginPage";
 import { HomePage } from "./pages/HomePage";
 import { TVShowsPage } from "./pages/TVShowsPage";
 import { MoviesPage } from "./pages/MoviesPage";
 import { NewPopularPage } from "./pages/NewPopularPage";
 import { MyListPage } from "./pages/MyListPage";
-import { TitleDetailPage } from "./pages/TtitleDetailPage";
+import { TitleDetailPage } from "./pages/TitleDetailPage";
 import { AccountSettingsPage } from "./pages/AccountSettingsPage";
-import { RegisterPage } from "./components/RegisterPage";
+import { RegisterPage } from "./pages/RegisterPage";
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 
 function AppContent() {

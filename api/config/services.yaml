@@ -34,6 +34,8 @@ services:
       - '../src/Kernel.php'
 
   # tmdb client needs api key from env
+  App\Service\Interface\TmdbClientInterface: '@App\Service\TmdbClient'
+
   App\Service\TmdbClient:
     arguments:
       $tmdbApiKey: '%env(TMDB_API_KEY)%'

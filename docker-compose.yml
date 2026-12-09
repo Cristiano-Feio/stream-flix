@@ -29,8 +29,7 @@ services:
 
   php:
     build:
-      context: .
-      dockerfile: Dockerfile.php
+      context: ./api
     container_name: PHP
     restart: unless-stopped
     working_dir: /var/www/html

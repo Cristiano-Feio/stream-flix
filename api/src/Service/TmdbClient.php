@@ -2,9 +2,10 @@
 
 namespace App\Service;
 
+use App\Service\Interface\TmdbClientInterface;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-class TmdbClient
+class TmdbClient implements TmdbClientInterface
 {
     private HttpClientInterface $httpClient;
     private string $apiKey;
