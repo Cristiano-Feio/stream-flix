@@ -43,6 +43,16 @@ All accounts use the password `password123`.
 | grace@streamflix.com | verified, 2 profiles |
 | henry@streamflix.com | blocked, login is refused |
 
+## Employee database accounts
+
+Employees connect to the database (`localhost:3307`) with their own account. Each account has a role that only allows views, never the tables themselves. See [docs/database-objects.md](docs/database-objects.md) for the views, triggers, stored procedure and the reasoning behind them.
+
+| User | Password | Role | Can |
+| --- | --- | --- | --- |
+| `emp_junior` | `Junior_pwd1` | junior | read account status and the catalogue |
+| `emp_mid` | `Mid_pwd1` | mid-level | also read profiles, viewing activity, watch lists, plans and invitations (no prices or discounts); block or unblock accounts |
+| `emp_senior` | `Senior_pwd1` | senior | also read prices, discounts and revenue; activate an invitation discount |
+
 ## Stopping and resetting
 
 | Command | What it does |
@@ -63,7 +73,8 @@ streamflix/
 │   │   ├── routes.yaml         tells Symfony to find routes in src/Controller
 │   │   └── services.yaml       how services get their dependencies
 │   ├── database/
-│   │   ├── migrations/         database schema changes
+│   │   ├── migrations/         database schema changes, views, triggers and stored procedure
+│   │   ├── roles.sql           employee roles and accounts (run as root by db-init)
 │   │   └── seed.sql            test data, loaded on first start
 │   ├── docker/                 Dockerfile, its ignore list, and entrypoint.sh (runs at start)
 │   ├── src/
@@ -80,6 +91,8 @@ streamflix/
 │   ├── .env.test               extra settings used only when running tests
 │   ├── composer.json           PHP packages the API uses
 │   └── phpunit.xml.dist        test settings
+├── docs/
+│   └── database-objects.md     database views, roles, triggers and procedure, and why
 ├── frontend/                   React app (Vite)
 │   ├── docker/                 Dockerfile and its ignore list for the frontend
 │   ├── src/
@@ -94,7 +107,7 @@ streamflix/
 │   ├── package.json            JavaScript packages the app uses
 │   └── vite.config.js          dev server settings
 ├── .gitignore                  files git leaves out
-├── docker-compose.yml          starts the database, API, frontend and phpMyAdmin
+├── docker-compose.yml          starts the database, API, frontend and phpMyAdmin (db-init sets up employee roles once)
 └── README.md
 ```
 

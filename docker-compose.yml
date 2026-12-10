@@ -52,6 +52,22 @@ services:
       retries: 20
       start_period: 60s
 
+  # Runs once, then stops: creates the employee roles and users (database/roles.sql).
+  # Needs root, which the API user does not have, and waits until the API is healthy,
+  # because the migrations (which create the views the roles use) have run by then.
+  db-init:
+    image: mariadb:11.4
+    container_name: DataBaseInit
+    restart: "no"
+    environment:
+      MARIADB_ROOT_PASSWORD: blueL0ck11
+    volumes:
+      - ./api/database/roles.sql:/roles.sql:ro
+    entrypoint: ["sh", "-c", "mariadb --skip-ssl -h db -uroot -p\"$$MARIADB_ROOT_PASSWORD\" streamflixDB < /roles.sql && echo 'Employee roles and users ready.'"]
+    depends_on:
+      php:
+        condition: service_healthy
+
   frontend:
     build:
       context: ./frontend

@@ -36,6 +36,13 @@ class UserAccount implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column]
     private ?DateTimeImmutable $createdAt = null;
 
+    // Only the stored procedure sp_activate_invitation_discount writes these two, so there are no setters.
+    #[ORM\Column(type: 'decimal', precision: 5, scale: 2, options: ['default' => '0.00'])]
+    private string $discountPercentage = '0.00';
+
+    #[ORM\Column(nullable: true)]
+    private ?\DateTime $discountValidUntil = null;
+
     /**
      * @var Collection<int, Profile>
      */
@@ -128,6 +135,16 @@ class UserAccount implements UserInterface, PasswordAuthenticatedUserInterface
         $this->createdAt = $createdAt;
 
         return $this;
+    }
+
+    public function getDiscountPercentage(): float
+    {
+        return (float) $this->discountPercentage;
+    }
+
+    public function getDiscountValidUntil(): ?\DateTime
+    {
+        return $this->discountValidUntil;
     }
 
     public function getUserIdentifier(): string
