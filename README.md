@@ -26,7 +26,26 @@ Then open **http://localhost:5173** and log in with `alice@streamflix.com` / `pa
 | phpMyAdmin | http://localhost:8080 |
 | Database (DBeaver, DataGrip) | `localhost:3307`, database `streamflixDB` |
 
-Database user: `SDB_usr`, password: `SDB_secretpwd`.
+Database user for you (phpMyAdmin, DBeaver): `SDB_usr`, password: `SDB_secretpwd`.
+
+## Database accounts
+
+Each program connects with its own account and only the rights it needs. See section 6 of [docs/database-objects.md](docs/database-objects.md).
+
+| Account | Password | Used by |
+| --- | --- | --- |
+| `SDB_usr` | `SDB_secretpwd` | you, in phpMyAdmin or DBeaver |
+| `api_user_account` | `Api_user_pwd1` | the running API: no schema changes, passwords and payments only through views and procedures |
+| `streamflix_migrator` | `Migrator_pwd1` | the `migrate` service: migrations and test data |
+
+On start, docker compose runs `db` → `migrate` (runs the migrations and loads the test data, then stops) → `db-init` (grants rights, then stops) → `php` (the API).
+
+The API account cannot change the schema, so run migration commands in the `migrate` service:
+
+```
+docker compose run --rm migrate                                              # run new migrations
+docker compose run --rm --entrypoint "" migrate php bin/console make:migration  # generate a migration
+```
 
 ## Test accounts
 
@@ -58,7 +77,7 @@ Employees connect to the database (`localhost:3307`) with their own account. Eac
 | Command | What it does |
 | --- | --- |
 | `Ctrl+C` or `docker compose down` | Stop everything (data is kept) |
-| `docker compose down -v` | Stop and delete the database; test data is reloaded on the next start |
+| `docker compose down -v` | Stop and delete the database; accounts and test data are recreated on the next start |
 
 ## Project structure
 
@@ -73,16 +92,19 @@ streamflix/
 │   │   ├── routes.yaml         tells Symfony to find routes in src/Controller
 │   │   └── services.yaml       how services get their dependencies
 │   ├── database/
-│   │   ├── migrations/         database schema changes, views, triggers and stored procedure
+│   │   ├── init/               creates the migrator and API accounts (runs once, on the very first start)
+│   │   ├── migrations/         database schema changes, views, triggers and stored procedures
+│   │   ├── api_grants.sql      rights of the API account (run as root by db-init)
 │   │   ├── roles.sql           employee roles and accounts (run as root by db-init)
 │   │   └── seed.sql            test data, loaded on first start
-│   ├── docker/                 Dockerfile, its ignore list, and entrypoint.sh (runs at start)
+│   ├── docker/                 Dockerfile, its ignore list, entrypoint.sh (starts the API) and migrate.sh (migrations + test data)
 │   ├── src/
 │   │   ├── Controller/         API endpoints (receive requests, return JSON)
 │   │   ├── Entity/             database tables as PHP classes
 │   │   ├── Enum/               fixed lists of values (title type, token type, ...)
+│   │   ├── EventListener/      keeps Doctrine's schema tools aware of columns the API may not read
 │   │   ├── Repository/         database queries
-│   │   └── Service/            business logic; Interface/ holds the interfaces
+│   │   └── Service/            business logic; Interface/ holds the interfaces, Exception/ the exceptions
 │   ├── tests/
 │   │   ├── Functional/         tests that call the API endpoints
 │   │   ├── Unit/               tests for single services
@@ -107,7 +129,7 @@ streamflix/
 │   ├── package.json            JavaScript packages the app uses
 │   └── vite.config.js          dev server settings
 ├── .gitignore                  files git leaves out
-├── docker-compose.yml          starts the database, API, frontend and phpMyAdmin (db-init sets up employee roles once)
+├── docker-compose.yml          starts the database, migrations, rights, API, frontend and phpMyAdmin
 └── README.md
 ```
 
@@ -117,7 +139,8 @@ streamflix/
 
 - **Containers won't start:** check that Docker Desktop is running and that ports 5173, 8080, 8081 and 3307 are free.
 - **API errors right after starting:** the first start is slow; wait for `Starting Apache` in the log.
-- **Something else is wrong:** look at the logs with `docker compose logs php` (or `db`, `frontend`), or reset with `docker compose down -v` and start again.
+- **API says `Access denied for user 'api_user_account'`:** the database was created before the separate accounts existed. Reset it once with `docker compose down -v` and start again.
+- **Something else is wrong:** look at the logs with `docker compose logs php` (or `migrate`, `db-init`, `db`, `frontend`), or reset with `docker compose down -v` and start again.
 
 ## Credits
 

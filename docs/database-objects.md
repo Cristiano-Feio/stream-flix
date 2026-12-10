@@ -4,10 +4,20 @@ This document describes the database objects added on top of the StreamFlix tabl
 
 | Object | Where |
 | --- | --- |
-| Views, triggers, stored procedure, discount columns | `api/database/migrations/Version20261210000000.php` |
-| Roles, rights and example employee accounts | `api/database/roles.sql` |
+| Employee views, triggers, invitation procedure, discount columns | `api/database/migrations/Version20261210000000.php` |
+| API views and procedures (passwords, payments) | `api/database/migrations/Version20261211000000.php` |
+| Database accounts for the migrator and the API | `api/database/init/01-accounts.sql` |
+| Rights of the API account | `api/database/api_grants.sql` |
+| Employee roles, rights and example accounts | `api/database/roles.sql` |
 
-Both run automatically on `docker compose up`. The migration runs when the API container starts. `roles.sql` runs afterwards through the one-off `db-init` service.
+All of these run automatically on `docker compose up`, in this order:
+
+1. **`db`**: on the very first start, MariaDB runs `init/01-accounts.sql` as root and creates the accounts.
+2. **`migrate`**: runs the migrations and the seed as `streamflix_migrator`, then stops.
+3. **`db-init`**: runs `api_grants.sql` and `roles.sql` as root, then stops.
+4. **`php`**: the API starts, as `api_user_account`.
+
+Each step waits until the previous one has finished successfully. Section 6 explains the accounts.
 
 ---
 
@@ -25,7 +35,7 @@ These rules apply to all three roles:
 4. **Writes are kept to the bare minimum.** In the whole design there are only two write rights:
    - mid-level: `UPDATE (is_blocked)` on one view, for that one column only;
    - senior: `EXECUTE` on one procedure.
-5. **Employees log in with a database role, not with the application user.** The API user `SDB_usr` keeps full rights on its own database, because Doctrine needs them for migrations. It never gets `CREATE USER` or any other global right, so roles and users are created by root.
+5. **Employees log in with their own account, never with a program's account.** The API, the migrations and developers each have a separate account too (section 6). None of them has `CREATE USER` or any other global right, so roles and users are created by root.
 
 ### Rights per role
 
@@ -191,4 +201,103 @@ The procedure sets `SET TRANSACTION ISOLATION LEVEL REPEATABLE READ` explicitly.
 | `discount_percentage` | `DECIMAL(5,2) NOT NULL DEFAULT 0.00` | Discount percentage of the account |
 | `discount_valid_until` | `DATETIME NULL` | Discount is active until this moment; `NULL` = never had a discount |
 
-**Why:** before, no table stored a discount at all. The API worked it out each time from the invitation rows, with a hard-coded 10%. The rule "both accounts get the discount" can only be enforced in one transaction if the discount is actually stored for each account. `DECIMAL` and not `FLOAT`/`DOUBLE`, because money percentages must be exact. The Doctrine entity `UserAccount` has getters for both columns but no setters, because only the procedure writes them.
+**Why:** before, no table stored a discount at all. The API worked it out each time from the invitation rows, with a hard-coded 10%. The rule "both accounts get the discount" can only be enforced in one transaction if the discount is actually stored for each account. `DECIMAL` and not `FLOAT`/`DOUBLE`, because money percentages must be exact. The Doctrine entity `UserAccount` does not map these columns at all, because the API account may not read them (section 6).
+
+---
+
+## 6. Database accounts: every program gets its own
+
+### Before and after
+
+Before, every program used one account, `SDB_usr`: the running API, the migrations, the seed and phpMyAdmin. That account has **all** rights on the database. A single SQL injection anywhere in the API could therefore read every password hash, change prices, or `DROP` tables.
+
+Now each program has its own account, with only what it needs:
+
+| Account | Used by | May | May not |
+| --- | --- | --- | --- |
+| `streamflix_migrator` | `migrate` service (migrations, seed) | change the schema in `streamflixDB` (tables, views, triggers, procedures); read and write data | create users, grant rights (`GRANT OPTION`), touch other databases. The running API never uses it, and the API container does not even know its password. |
+| `api_user_account` | the running API (`php` service) | read and write the tables and columns its code uses; use the password and payment views and procedures | change the schema; read or write password hashes, prices, subscriptions or discounts directly |
+| `SDB_usr` | developers, through phpMyAdmin or DBeaver | everything in `streamflixDB` (development tool) | is no longer used by any program |
+| `emp_junior` / `emp_mid` / `emp_senior` | employees (section 1) | their views only | anything else |
+| `root` | MariaDB itself, `init/01-accounts.sql`, the `db-init` service | everything | is never used by the API, the migrations or a person's daily work |
+
+### Why separate accounts?
+
+- **Least privilege per program.** The running API never needs to create a table, so it gets no DDL right. Migrations need DDL but only run for a few seconds at startup, so that account's password stays out of the long-running, internet-facing API container.
+- **Smaller blast radius.** If the API is broken into, through SQL injection or a leaked `.env`, the attacker has only the API account. They cannot `DROP TABLE`, cannot read all password hashes, cannot change prices and cannot create themselves an account.
+- **Traceability.** In the MariaDB process list and logs you can see *which program* did something. With one shared account, "SDB_usr deleted this row" tells you nothing.
+- **Independent change.** A password can be rotated per program, for example after an employee with phpMyAdmin access leaves, without touching the API's configuration.
+
+### Why the accounts are created in `docker-entrypoint-initdb.d`
+
+MariaDB runs the scripts in that folder exactly once, as root, when the database is created. That is the only moment root is needed for the accounts, so root's password is never needed by a program at runtime. Its limit: a table or column `GRANT` fails if the object does not exist yet, and at that moment there are no tables. So the script only creates the accounts. The migrator gets **database-level** rights, which do work before any table exists. The API account's **table and column** rights are granted after the migrations by `api_grants.sql`. That file starts with `REVOKE ALL`, so a right removed from the file is also removed from the database.
+
+### Rights of the API account
+
+| Data | Right | Why exactly this |
+| --- | --- | --- |
+| Catalogue (`title`, `film`, `series`, `season`, `episode`, `subtitles`, `genre`, `title_genre`, `age_category`) | `SELECT` | The API only shows titles; it never changes them. |
+| `user_account` | `SELECT` on id, email, roles, is_verified, is_blocked, created_at. `UPDATE` on is_verified and is_blocked only. | Login, `/me`, email verification, blocking. **Not** `password_hash` or the discount columns, **no** `INSERT` (new accounts go through `sp_register_account`) and **no** `DELETE`. |
+| `profile` | `SELECT`, `INSERT` and `UPDATE` on every column **except** `password_hash` (the PIN). `DELETE`. | Manage profiles. The PIN goes through `sp_set_profile_pin`. |
+| `watch_history` | `SELECT`, `INSERT`, `UPDATE` | Start and update watching. History is never deleted by the API. |
+| `watchlist` | `SELECT`, `INSERT`, `DELETE` | Add and remove titles. |
+| `invitation` | `SELECT`, `INSERT` | Send invitations. Accepting changes money, so it goes through `sp_activate_invitation_discount` and there is no `UPDATE`. |
+| `token`, `password_recovery` | `SELECT`, `INSERT`, `UPDATE` (and `DELETE` on `password_recovery` for cleaning up expired requests) | Email verification and password recovery. |
+| `subscription`, `subscription_type` | **none** | Payment data: only through views and procedures (below). |
+| `doctrine_migration_versions` | **none** | The API does not run migrations. |
+| DDL (`CREATE`, `ALTER`, `DROP`, `INDEX`, `TRIGGER`, ...) | **none** | The schema is changed only by the migrator. |
+
+### Passwords only through procedures
+
+| Object | What | Replaces |
+| --- | --- | --- |
+| `sp_register_account(email, hash)` | creates an account, returns its id | `INSERT INTO user_account` by Doctrine |
+| `sp_get_login_credentials(email)` | returns id and hash of **one** account | `SELECT` of the whole entity, including the hash |
+| `sp_set_account_password(account_id, hash)` | replaces one account's hash | `UPDATE user_account SET password_hash` by Doctrine |
+| `sp_set_profile_pin(profile_id, hash or NULL)` | sets or removes one profile's PIN | `UPDATE profile SET password_hash` by Doctrine |
+| `vw_api_profile_pin_status` | per profile only `has_pin` (yes/no) | reading the PIN hash only to check whether it is empty |
+
+**Why:**
+
+- **No bulk access.** The API account cannot run `SELECT password_hash FROM user_account`. Tested: `ERROR 1143 SELECT command denied ... for column 'password_hash'`. An SQL injection can therefore not dump every hash in one query. The only way to get a hash is `sp_get_login_credentials`, one account at a time, and you need to know the email.
+- **The PIN hash never leaves the database.** The API only needs to know whether a profile *has* a PIN, so the view returns exactly that and nothing more.
+- **Plain text cannot be stored.** The procedures refuse any value that is not a bcrypt (`$2y$`) or argon2 hash (`ERROR 1644: Password must be hashed`). A programming mistake that would store a password unhashed is stopped by the database.
+- **Why the hash still goes to PHP at login.** MariaDB cannot check a bcrypt hash, so `password_verify()` has to run in PHP. `sp_get_login_credentials` is the narrowest possible way to do that: one row, two columns, for one email.
+
+### Payments only through views and procedures
+
+| Object | What |
+| --- | --- |
+| `vw_api_subscription_types` | plans with their price |
+| `vw_api_account_subscriptions` | subscriptions with list price, active discount and **amount to pay** (calculated in the view) |
+| `vw_api_account_discounts` | active discount percentage per account |
+| `sp_create_subscription(account_id, type_id, is_trial)` | the only way to create a subscription; checks that the plan exists and the account is not blocked, and sets the dates (7 days trial, 30 days paid) |
+| `sp_activate_invitation_discount` | (section 4) the only way to activate a discount |
+
+**Why:**
+
+- **Read-only by construction.** The API can read prices but has no right to change a price, a subscription or a discount directly. A bug or an injection cannot give someone a free subscription or 100% discount.
+- **One calculation.** "Amount to pay = price minus active discount" exists only in the view, so the API, the frontend and reports can never disagree about it.
+- **The rules live with the data.** "Blocked accounts cannot subscribe" and "trial = 7 days" are in the procedure, so every client follows them.
+
+### How the API code changed
+
+- `UserAccount` and `Profile` no longer map the columns the API may not read: `password_hash` and the discount columns. Doctrine selects every mapped column, so a mapped but forbidden column would make every query fail. A small Doctrine listener (`DatabaseOnlyColumnsListener`) tells the schema tools these columns still exist. Without it, `make:migration` would generate a migration that drops them.
+- `StoredProcedureCaller` is the one place that calls a procedure. It always uses placeholders, frees the result set, and turns a refusal (`SIGNAL SQLSTATE '45000'`) into a `ProcedureRefusedException` carrying the procedure's own message.
+- Steps that belong together run in one transaction (`wrapInTransaction`):
+  - account and first profile;
+  - profile and PIN;
+  - new password and "reset token used". A token must never stay valid after the password changed, and must not be spent if the change failed.
+- `SubscriptionService` no longer loads the `Subscription` and `SubscriptionType` entities. Those entities stay only so the schema tools know the tables.
+
+### Tested
+
+Run on a database built from nothing:
+
+| Check | Result |
+| --- | --- |
+| API account: `SELECT password_hash`, `SELECT *` on `user_account`, `UPDATE password_hash`, `UPDATE discount_percentage`, `SELECT` on `subscription` / `subscription_type`, `INSERT INTO subscription`, `UPDATE title`, `CREATE TABLE`, `DROP TABLE`, `DELETE FROM watch_history`, reading `doctrine_migration_versions` or the senior views | all **denied** |
+| API account: `sp_set_account_password(1, 'plaintext123')` | refused: "Password must be hashed" |
+| Migrator: `CREATE USER`, `GRANT` | **denied** |
+| Through the API: login (right and wrong password), `/me`, register, verify email, profile with PIN, change PIN, subscription types, create subscription (right and wrong plan), invitation and discount (price 19.99 becomes 17.99), password reset (old password refused, new one works, token cannot be reused), finishing a title (trigger cleans the watch list), blocking, catalogue | all work |
+| `doctrine:schema:validate` (database part) | in sync, so no "drop column" diff |

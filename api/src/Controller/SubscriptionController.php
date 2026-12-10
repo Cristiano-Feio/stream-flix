@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\UserAccount;
 use App\Repository\UserAccountRepository;
+use App\Service\Exception\ProcedureRefusedException;
 use App\Service\SubscriptionService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -42,21 +43,18 @@ final class SubscriptionController extends AbstractController
         }
 
         try {
-            $isTrial = $data['trial'] ?? true;
-            $subscription = $subscriptionService->createSubscription($account, $data['typeId'], $isTrial);
-            $type = $subscription->getSubscriptionType();
+            $isTrial = (bool) ($data['trial'] ?? true);
+            $subscription = $subscriptionService->createSubscription($account, (int) $data['typeId'], $isTrial);
 
-            return $this->json([
-                'id' => $subscription->getId(),
-                'type' => $type->getSubscriptionType(),
-                'price' => $type->getFixedPrice(),
-                'startDate' => $subscription->getStartedAt()->format('d-m-Y'),
-                'expiryDate' => $subscription->getExpiresAt()->format('d-m-Y'),
+            return $this->json($subscription + [
                 'isTrial' => $isTrial,
                 'message' => 'Subscription created successfully'
             ], 201);
         } catch (\InvalidArgumentException $e) {
             return $this->json(['error' => $e->getMessage()], 404);
+        } catch (ProcedureRefusedException $e) {
+            // e.g. "Account is blocked"
+            return $this->json(['error' => $e->getMessage()], 400);
         }
     }
 

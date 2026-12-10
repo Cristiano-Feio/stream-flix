@@ -4,17 +4,16 @@ namespace App\Service;
 
 use App\Entity\Invitation;
 use App\Entity\UserAccount;
-use App\Repository\InvitationRepository;
 use App\Service\EmailService;
-use Doctrine\DBAL\Exception\DriverException;
+use App\Service\Exception\ProcedureRefusedException;
 use Doctrine\ORM\EntityManagerInterface;
 
 class InvitationService
 {
     public function __construct(
-        private InvitationRepository $invitationRepo,
         private EmailService $emailService,
-        private EntityManagerInterface $em
+        private EntityManagerInterface $em,
+        private StoredProcedureCaller $procedures
     ) {}
 
     public function createInvitation(UserAccount $inviter, string $inviteeEmail): Invitation
@@ -39,36 +38,25 @@ class InvitationService
      * The checks and all writes happen in the stored procedure, in one database transaction,
      * so a failure (or a second accept at the same moment) can never leave only one account discounted.
      *
-     * @throws \RuntimeException with the procedure's reason when the invitation cannot be accepted
+     * @throws ProcedureRefusedException with the procedure's reason when the invitation cannot be accepted
      */
     public function acceptInvitation(Invitation $invitation, UserAccount $inviteeAccount): void
     {
-        try {
-            $this->em->getConnection()->executeStatement(
-                'CALL sp_activate_invitation_discount(?, ?)',
-                [$invitation->getId(), $inviteeAccount->getId()]
-            );
-        } catch (DriverException $e) {
-            // SQLSTATE 45000 = a business rule in the procedure refused (SIGNAL); its text is the reason.
-            if ($e->getSQLState() === '45000' && preg_match('/1644 (.+)$/s', $e->getMessage(), $m)) {
-                throw new \RuntimeException(trim($m[1]), 0, $e);
-            }
-            throw $e;
-        }
+        $this->procedures->execute('sp_activate_invitation_discount', [$invitation->getId(), $inviteeAccount->getId()]);
 
-        // The procedure changed these rows behind Doctrine's back: reload them.
+        // The procedure changed the invitation behind Doctrine's back: reload it.
         $this->em->refresh($invitation);
-        $this->em->refresh($inviteeAccount);
-        $this->em->refresh($invitation->getInvitor());
     }
 
+    /** Active discount percentage of an account (0 when none), read through vw_api_account_discounts. */
     public function getDiscountForAccount(UserAccount $account): float
     {
-        $validUntil = $account->getDiscountValidUntil();
-        if ($validUntil !== null && $validUntil > new \DateTime()) {
-            return $account->getDiscountPercentage();
-        }
-        return 0.0;
+        $percentage = $this->em->getConnection()->fetchOne(
+            'SELECT active_discount_percentage FROM vw_api_account_discounts WHERE account_id = ?',
+            [$account->getId()]
+        );
+
+        return $percentage === false ? 0.0 : (float) $percentage;
     }
 
     public function isInvitationValid(Invitation $invitation): bool

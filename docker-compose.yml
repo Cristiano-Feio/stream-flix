@@ -3,11 +3,20 @@
 # API        http://localhost:8081/api
 # phpMyAdmin http://localhost:8080
 # Database   localhost:3307 (DBeaver / DataGrip)
+#
+# Start order:  db -> migrate -> db-init -> php -> frontend
+# Each program uses its own database account (see api/database/init/01-accounts.sql):
+#   migrate   streamflix_migrator  may change the schema; stops when done
+#   db-init   root                 grants rights; stops when done
+#   php       api_user_account     the running API: no schema changes, passwords and payments only via views/procedures
+#   you       SDB_usr              phpMyAdmin / DBeaver
 
-x-db-credentials: &db-credentials
-  MARIADB_DATABASE: streamflixDB
-  MARIADB_USER: SDB_usr
-  MARIADB_PASSWORD: SDB_secretpwd
+x-db-root-password: &db-root-password
+  MARIADB_ROOT_PASSWORD: blueL0ck11
+
+x-api-build: &api-build
+  context: ./api
+  dockerfile: docker/Dockerfile
 
 services:
   db:
@@ -15,58 +24,79 @@ services:
     container_name: DataBase
     restart: unless-stopped
     environment:
-      <<: *db-credentials
-      MARIADB_ROOT_PASSWORD: blueL0ck11
+      <<: *db-root-password
+      MARIADB_DATABASE: streamflixDB
+      # Developer account for phpMyAdmin / DBeaver. Not used by any program.
+      MARIADB_USER: SDB_usr
+      MARIADB_PASSWORD: SDB_secretpwd
     ports:
       - "3307:3306"   # 3307 on your machine, so it never clashes with a local MySQL
     volumes:
       - db_data:/var/lib/mysql
+      # Runs once, on the very first start: creates the migrator and API accounts
+      - ./api/database/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 10s
       timeout: 5s
       retries: 10
 
+  # Runs once, then stops: installs PHP dependencies, runs the migrations and loads the seed.
+  migrate:
+    build: *api-build
+    container_name: Migrate
+    restart: "no"
+    working_dir: /var/www/html
+    entrypoint: ["bash", "docker/migrate.sh"]
+    environment:
+      MARIADB_DATABASE: streamflixDB
+      MIGRATOR_USER: streamflix_migrator
+      MIGRATOR_PASSWORD: Migrator_pwd1
+      DATABASE_URL: "mysql://streamflix_migrator:Migrator_pwd1@db:3306/streamflixDB?serverVersion=11.4.0-MariaDB&charset=utf8mb4"
+    volumes:
+      - ./api:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Runs once, then stops: grants the API account its rights (api_grants.sql) and creates
+  # the employee roles and users (roles.sql). Needs root, and needs the views and
+  # procedures the migrations create, so it waits for migrate.
+  db-init:
+    image: mariadb:11.4
+    container_name: DataBaseInit
+    restart: "no"
+    environment:
+      <<: *db-root-password
+    volumes:
+      - ./api/database/api_grants.sql:/api_grants.sql:ro
+      - ./api/database/roles.sql:/roles.sql:ro
+    entrypoint: ["sh", "-c", "cat /api_grants.sql /roles.sql | mariadb --skip-ssl -h db -uroot -p\"$$MARIADB_ROOT_PASSWORD\" streamflixDB && echo 'API rights, employee roles and users ready.'"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
   php:
-    build:
-      context: ./api
-      dockerfile: docker/Dockerfile
+    build: *api-build
     container_name: PHP
     restart: unless-stopped
     working_dir: /var/www/html
     environment:
-      <<: *db-credentials
-      DATABASE_URL: "mysql://SDB_usr:SDB_secretpwd@db:3306/streamflixDB?serverVersion=11.4.0-MariaDB&charset=utf8mb4"
+      DATABASE_URL: "mysql://api_user_account:Api_user_pwd1@db:3306/streamflixDB?serverVersion=11.4.0-MariaDB&charset=utf8mb4"
       TMDB_API_KEY: "7c9ca44cccc804f7b977e90ba8c98d8a"
     volumes:
       - ./api:/var/www/html
     ports:
       - "8081:80"
     depends_on:
-      db:
-        condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
     healthcheck:
       test: ["CMD", "curl", "-fs", "http://localhost/api/openapi.json"]
       interval: 15s
       timeout: 5s
       retries: 20
-      start_period: 60s
-
-  # Runs once, then stops: creates the employee roles and users (database/roles.sql).
-  # Needs root, which the API user does not have, and waits until the API is healthy,
-  # because the migrations (which create the views the roles use) have run by then.
-  db-init:
-    image: mariadb:11.4
-    container_name: DataBaseInit
-    restart: "no"
-    environment:
-      MARIADB_ROOT_PASSWORD: blueL0ck11
-    volumes:
-      - ./api/database/roles.sql:/roles.sql:ro
-    entrypoint: ["sh", "-c", "mariadb --skip-ssl -h db -uroot -p\"$$MARIADB_ROOT_PASSWORD\" streamflixDB < /roles.sql && echo 'Employee roles and users ready.'"]
-    depends_on:
-      php:
-        condition: service_healthy
+      start_period: 30s
 
   frontend:
     build:

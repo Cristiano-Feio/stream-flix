@@ -17,7 +17,8 @@ class PasswordRecoveryService
         private UserAccountRepository $userAccountRepository,
         private TokenService $tokenService,
         private EmailService $emailService,
-        private EntityManagerInterface $em
+        private EntityManagerInterface $em,
+        private StoredProcedureCaller $procedures
     ) {}
 
     /**
@@ -68,7 +69,7 @@ class PasswordRecoveryService
 
         // Check recovery record
         $recovery = $this->passwordRecoveryRepository->findOneBy([
-            'recoveryToken' => $tokenValue
+            'recovery_token' => $tokenValue
         ]);
 
         if (!$recovery || $recovery->isUsed()) {
@@ -103,22 +104,24 @@ class PasswordRecoveryService
             );
         }
 
-        // Update user password
         $user = $recovery->getUserAccount();
-        $user->setPasswordHash(password_hash($newPassword, PASSWORD_BCRYPT));
+        $newHash = password_hash($newPassword, PASSWORD_BCRYPT);
 
-        // Mark recovery as used
-        $recovery->setIsUsed(true);
+        // New password and "token used" together, or neither: a token must never stay usable
+        // after the password changed, and must not be spent if the change failed.
+        $this->em->wrapInTransaction(function () use ($user, $newHash, $recovery, $tokenValue): void {
+            // Through the procedure: the API's database account cannot write password_hash itself.
+            $this->procedures->execute('sp_set_account_password', [$user->getId(), $newHash]);
 
-        // Mark token as used
-        $token = $this->em->getRepository(Token::class)->findOneBy([
-            'tokenValue' => $tokenValue
-        ]);
-        if ($token) {
-            $this->tokenService->setTokenAsUsed($token);
-        }
+            $recovery->setIsUsed(true);
 
-        $this->em->flush();
+            $token = $this->em->getRepository(Token::class)->findOneBy([
+                'tokenValue' => $tokenValue
+            ]);
+            if ($token) {
+                $this->tokenService->setTokenAsUsed($token);
+            }
+        });
 
         return true;
     }

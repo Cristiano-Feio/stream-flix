@@ -6,12 +6,20 @@ use App\Repository\UserAccountRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 use DateTimeImmutable;
 
+/**
+ * The user_account table also has password_hash, discount_percentage and discount_valid_until.
+ * They are deliberately NOT mapped here: the API's database account has no right on those columns.
+ * Passwords go through sp_register_account / sp_get_login_credentials / sp_set_account_password,
+ * the discount through vw_api_account_discounts and sp_activate_invitation_discount.
+ * DatabaseOnlyColumnsListener tells Doctrine's schema tools that the columns exist.
+ *
+ * New accounts are created by AuthService through sp_register_account, never with persist().
+ */
 #[ORM\Entity(repositoryClass: UserAccountRepository::class)]
-class UserAccount implements UserInterface, PasswordAuthenticatedUserInterface
+class UserAccount implements UserInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -20,9 +28,6 @@ class UserAccount implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(length: 150, unique: true)]
     private ?string $email = null;
-
-    #[ORM\Column(length: 255)]
-    private ?string $passwordHash = null;
 
     #[ORM\Column(type: 'json')]
     private array $roles = ['ROLE_USER'];
@@ -35,13 +40,6 @@ class UserAccount implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column]
     private ?DateTimeImmutable $createdAt = null;
-
-    // Only the stored procedure sp_activate_invitation_discount writes these two, so there are no setters.
-    #[ORM\Column(type: 'decimal', precision: 5, scale: 2, options: ['default' => '0.00'])]
-    private string $discountPercentage = '0.00';
-
-    #[ORM\Column(nullable: true)]
-    private ?\DateTime $discountValidUntil = null;
 
     /**
      * @var Collection<int, Profile>
@@ -70,18 +68,6 @@ class UserAccount implements UserInterface, PasswordAuthenticatedUserInterface
     public function setEmail(string $email): static
     {
         $this->email = $email;
-
-        return $this;
-    }
-
-    public function getPasswordHash(): ?string
-    {
-        return $this->passwordHash;
-    }
-
-    public function setPasswordHash(string $passwordHash): static
-    {
-        $this->passwordHash = $passwordHash;
 
         return $this;
     }
@@ -137,16 +123,6 @@ class UserAccount implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function getDiscountPercentage(): float
-    {
-        return (float) $this->discountPercentage;
-    }
-
-    public function getDiscountValidUntil(): ?\DateTime
-    {
-        return $this->discountValidUntil;
-    }
-
     public function getUserIdentifier(): string
     {
         return $this->email ?? '';
@@ -154,12 +130,7 @@ class UserAccount implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function eraseCredentials(): void
     {
-        // No temporary sensitive data stored.
-    }
-
-    public function getPassword(): ?string
-    {
-        return $this->passwordHash;
+        // The entity never holds a password or hash.
     }
 
     /**
