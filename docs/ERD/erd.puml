@@ -1,0 +1,210 @@
+@startuml
+title StreamFlix - ERD (3NF)
+
+' PK = primary key, FK = foreign key, UQ = unique, NEW = not in the current database yet
+
+class user_account {
+  id : INT {PK}
+  email : VARCHAR(150) {UQ}
+  password_hash : VARCHAR(255)
+  date_of_birth : DATE {NEW}
+  is_verified : BOOLEAN
+  is_blocked : BOOLEAN
+  created_at : DATETIME
+}
+
+class role {
+  id : INT {PK}
+  name : VARCHAR(50) {UQ}
+}
+
+class account_role {
+  user_account_id : INT {PK, FK}
+  role_id : INT {PK, FK}
+}
+
+class age_category {
+  id : INT {PK}
+  name : VARCHAR(128) {UQ}
+  min_age : INT
+  max_age : INT
+}
+
+class profile {
+  id : INT {PK}
+  account_id : INT {FK}
+  age_category_id : INT {FK}
+  profile_name : VARCHAR(128)
+  pin_hash : VARCHAR(255)
+  image_url : VARCHAR(255)
+}
+
+class token {
+  id : INT {PK}
+  user_account_id : INT {FK}
+  token_value : VARCHAR(150) {UQ}
+  token_type : VARCHAR(20)
+  issued_at : DATETIME
+  expires_at : DATETIME
+  is_used : BOOLEAN
+}
+
+class invitation {
+  id : INT {PK}
+  inviter_id : INT {FK}
+  invitee_id : INT {FK}
+  invitee_email : VARCHAR(150)
+  status : VARCHAR(20)
+  created_at : DATETIME {NEW}
+  discount_valid_until : DATETIME
+}
+
+class quality {
+  id : INT {PK}
+  code : VARCHAR(8) {UQ}
+  resolution : VARCHAR(20)
+}
+
+class subscription_type {
+  id : INT {PK}
+  quality_id : INT {FK, UQ}
+  fixed_price : DECIMAL(6,2)
+}
+
+class subscription {
+  id : INT {PK}
+  user_account_id : INT {FK}
+  subscription_type_id : INT {FK}
+  created_at : DATETIME
+  started_at : DATETIME
+  expires_at : DATETIME
+  is_trial : BOOLEAN {NEW}
+  discount_percentage : DECIMAL(5,2) {NEW}
+  price_paid : DECIMAL(6,2) {NEW}
+}
+
+class genre {
+  id : INT {PK}
+  name : VARCHAR(128) {UQ}
+}
+
+class title {
+  id : INT {PK}
+  title_name : VARCHAR(200)
+  title_type : VARCHAR(10)
+  description : TEXT
+  min_age : INT
+  tmdb_id : INT {UQ}
+}
+
+class title_genre {
+  title_id : INT {PK, FK}
+  genre_id : INT {PK, FK}
+}
+
+class title_quality {
+  title_id : INT {PK, FK}
+  quality_id : INT {PK, FK}
+}
+
+class film {
+  id : INT {PK}
+  title_id : INT {FK, UQ}
+  duration_in_minutes : INT
+  release_date : DATE
+  director : VARCHAR(128)
+}
+
+class series {
+  id : INT {PK}
+  title_id : INT {FK, UQ}
+}
+
+class season {
+  id : INT {PK}
+  series_id : INT {FK}
+  season_number : INT {NEW}
+}
+
+class episode {
+  id : INT {PK}
+  season_id : INT {FK}
+  episode_number : INT
+  episode_name : VARCHAR(150)
+  episode_description : TEXT
+  duration_in_minutes : INT
+}
+
+class subtitles {
+  id : INT {PK}
+  film_id : INT {FK, NEW}
+  episode_id : INT {FK}
+  language_code : VARCHAR(8)
+  subtitle_url : TEXT
+  is_caption : BOOLEAN
+}
+
+class watchlist {
+  id : INT {PK}
+  profile_id : INT {FK}
+  title_id : INT {FK}
+  added_at : DATETIME
+}
+
+class watch_history {
+  id : INT {PK}
+  profile_id : INT {FK}
+  title_id : INT {FK}
+  episode_id : INT {FK, NEW}
+  watched_at : DATETIME
+  last_known_position : INT
+  is_finished : BOOLEAN
+  has_user_stopped : BOOLEAN
+}
+
+class rating_source {
+  id : INT {PK, NEW}
+  name : VARCHAR(50) {UQ}
+  base_url : VARCHAR(255)
+}
+
+class external_rating {
+  id : INT {PK, NEW}
+  title_id : INT {FK}
+  rating_source_id : INT {FK}
+  rating : DECIMAL(3,1)
+  vote_count : INT
+  fetched_at : DATETIME
+}
+
+user_account "1" -- "0..*" profile
+user_account "1" -- "0..*" account_role
+role "1" -- "0..*" account_role
+age_category "1" -- "0..*" profile
+user_account "0..1" -- "0..*" token
+user_account "1" -- "0..*" invitation : sends
+user_account "0..1" -- "0..*" invitation : accepts
+user_account "1" -- "0..*" subscription
+subscription_type "1" -- "0..*" subscription
+quality "1" -- "1" subscription_type
+
+title "1" -- "0..*" title_genre
+genre "1" -- "0..*" title_genre
+title "1" -- "0..*" title_quality
+quality "1" -- "0..*" title_quality
+title "1" -- "0..1" film
+title "1" -- "0..1" series
+series "1" -- "0..*" season
+season "1" -- "0..*" episode
+film "0..1" -- "0..*" subtitles
+episode "0..1" -- "0..*" subtitles
+
+profile "1" -- "0..*" watchlist
+title "1" -- "0..*" watchlist
+profile "1" -- "0..*" watch_history
+title "1" -- "0..*" watch_history
+episode "0..1" -- "0..*" watch_history
+
+title "1" -- "0..*" external_rating
+rating_source "1" -- "0..*" external_rating
+@enduml
