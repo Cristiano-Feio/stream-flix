@@ -1,0 +1,46 @@
+@startuml StreamFlix_Architecture
+' 9.1 Architecture diagram: React app -> API -> database, API -> TMDB
+left to right direction
+
+actor "Viewer" as viewer
+
+node "Browser" as browser {
+  component "React SPA (Vite, TypeScript)\n:5173" as react
+}
+
+node "Docker host (docker-compose)" as host {
+  node "Frontend container" as fe {
+    component "Vite dev server" as vite
+  }
+  node "PHP container (Apache)" as php {
+    component "Symfony REST API\n:8081 /api" as api
+    component "Controllers" as ctrl
+    component "Services" as svc
+    component "Repositories (Doctrine ORM)" as repo
+    component "TmdbClient" as tmdbc
+    component "LexikJWT (auth)" as jwt
+  }
+  node "DataBase container" as dbn {
+    database "MariaDB 11.4\nstreamflixDB :3306" as db
+  }
+  node "phpmyadmin container" as pma {
+    component "phpMyAdmin :8080" as pmac
+  }
+}
+
+cloud "TMDB\napi.themoviedb.org/3" as tmdb
+cloud "SMTP mail server" as smtp
+
+viewer --> react : uses
+vite ..> react : serves app bundle
+react --> api : HTTPS / JSON (or XML)\nJWT Bearer token
+api --> jwt
+api --> ctrl
+ctrl --> svc
+svc --> repo
+repo --> db : SQL over TCP (PDO)
+svc --> tmdbc
+tmdbc --> tmdb : HTTPS GET /movie/{id}, /tv/{id}\napi_key
+svc --> smtp : Symfony Mailer\n(verification, reset, invitation)
+pmac --> db : admin access
+@enduml

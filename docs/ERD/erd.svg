@@ -1,0 +1,317 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2260" height="1393" viewBox="0 0 2260 1393" font-family="Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="2260" height="1393" fill="#ffffff"/>
+<text x="40" y="46" font-size="26" font-weight="bold" fill="#1f2933">StreamFlix — Entity Relationship Diagram (3NF)</text>
+<text x="40" y="72" font-size="14" fill="#52606d">PK = primary key · FK = foreign key · UQ = unique · green = new (not yet in the current database)</text>
+<polyline points="810,197.5 866.6666666666666,197.5 866.6666666666666,355.0 980,355.0" fill="none" stroke="#7b8794" stroke-width="1.6"/>
+<text x="816" y="192.5" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">1</text>
+<text x="974" y="350.0" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="end">0..*</text>
+<polyline points="340,271.0 374.0,271.0 374.0,151.0 510,151.0" fill="none" stroke="#7b8794" stroke-width="1.6"/>
+<text x="346" y="266.0" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">0..*</text>
+<text x="504" y="146.0" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="end">1</text>
+<line x1="190.0" y1="170" x2="190.0" y2="216" stroke="#7b8794" stroke-width="1.6"/>
+<text x="197.0" y="185" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">1</text>
+<text x="197.0" y="211" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">0..*</text>
+<line x1="1130.0" y1="212" x2="1130.0" y2="258" stroke="#7b8794" stroke-width="1.6"/>
+<text x="1137.0" y="227" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">1</text>
+<text x="1137.0" y="253" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">0..*</text>
+<polyline points="340,449.5 408.0,449.5 408.0,182.0 510,182.0" fill="none" stroke="#7b8794" stroke-width="1.6"/>
+<text x="346" y="444.5" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">0..*</text>
+<text x="504" y="177.0" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="end">0..1</text>
+<polyline points="340,654.6666666666666 442.0,654.6666666666666 442.0,213.0 510,213.0" fill="none" stroke="#7b8794" stroke-width="1.6"/>
+<text x="346" y="649.6666666666666" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">0..*</text>
+<text x="504" y="208.0" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="end">1</text>
+<text x="348" y="670.6666666666666" font-size="12" font-style="italic" fill="#52606d">sends</text>
+<polyline points="340,706.3333333333334 476.0,706.3333333333334 476.0,244.0 510,244.0" fill="none" stroke="#7b8794" stroke-width="1.6"/>
+<text x="346" y="701.3333333333334" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">0..*</text>
+<text x="504" y="239.0" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="end">0..1</text>
+<text x="348" y="722.3333333333334" font-size="12" font-style="italic" fill="#52606d">accepts</text>
+<line x1="660.0" y1="275" x2="660.0" y2="321" stroke="#7b8794" stroke-width="1.6"/>
+<text x="667.0" y="290" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">1</text>
+<text x="667.0" y="316" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">0..*</text>
+<line x1="660.0" y1="548" x2="660.0" y2="594" stroke="#7b8794" stroke-width="1.6"/>
+<text x="667.0" y="563" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">0..*</text>
+<text x="667.0" y="589" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">1</text>
+<polyline points="810,659.5 923.3333333333334,659.5 923.3333333333334,827.5 980,827.5" fill="none" stroke="#7b8794" stroke-width="1.6"/>
+<text x="816" y="654.5" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">1</text>
+<text x="974" y="822.5" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="end">1</text>
+<line x1="1600.0" y1="296" x2="1600.0" y2="342" stroke="#7b8794" stroke-width="1.6"/>
+<text x="1607.0" y="311" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">0..*</text>
+<text x="1607.0" y="337" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">1</text>
+<line x1="1600.0" y1="170" x2="1600.0" y2="216" stroke="#7b8794" stroke-width="1.6"/>
+<text x="1607.0" y="185" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">1</text>
+<text x="1607.0" y="211" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">0..*</text>
+<polyline points="1280,691.0 1407.5,691.0 1407.5,461.3333333333333 1450,461.3333333333333" fill="none" stroke="#7b8794" stroke-width="1.6"/>
+<text x="1286" y="686.0" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">0..*</text>
+<text x="1444" y="456.3333333333333" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="end">1</text>
+<line x1="1130.0" y1="716" x2="1130.0" y2="762" stroke="#7b8794" stroke-width="1.6"/>
+<text x="1137.0" y="731" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">0..*</text>
+<text x="1137.0" y="757" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">1</text>
+<polyline points="1750,439.0 1852.0,439.0 1852.0,869.5 1920,869.5" fill="none" stroke="#7b8794" stroke-width="1.6"/>
+<text x="1756" y="434.0" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">1</text>
+<text x="1914" y="864.5" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="end">0..1</text>
+<polyline points="1750,405.5 1784.0,405.5 1784.0,145.0 1920,145.0" fill="none" stroke="#7b8794" stroke-width="1.6"/>
+<text x="1756" y="400.5" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">1</text>
+<text x="1914" y="140.0" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="end">0..1</text>
+<line x1="2070.0" y1="170" x2="2070.0" y2="216" stroke="#7b8794" stroke-width="1.6"/>
+<text x="2077.0" y="185" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">1</text>
+<text x="2077.0" y="211" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">0..*</text>
+<line x1="2070.0" y1="317" x2="2070.0" y2="363" stroke="#7b8794" stroke-width="1.6"/>
+<text x="2077.0" y="332" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">1</text>
+<text x="2077.0" y="358" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">0..*</text>
+<line x1="2070.0" y1="737" x2="2070.0" y2="783" stroke="#7b8794" stroke-width="1.6"/>
+<text x="2077.0" y="752" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">0..*</text>
+<text x="2077.0" y="778" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">0..1</text>
+<line x1="2070.0" y1="527" x2="2070.0" y2="573" stroke="#7b8794" stroke-width="1.6"/>
+<text x="2077.0" y="542" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">0..1</text>
+<text x="2077.0" y="568" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">0..*</text>
+<line x1="1130.0" y1="422" x2="1130.0" y2="468" stroke="#7b8794" stroke-width="1.6"/>
+<text x="1137.0" y="437" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">1</text>
+<text x="1137.0" y="463" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">0..*</text>
+<polyline points="1280,544.0 1322.5,544.0 1322.5,416.6666666666667 1450,416.6666666666667" fill="none" stroke="#7b8794" stroke-width="1.6"/>
+<text x="1286" y="539.0" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">0..*</text>
+<text x="1444" y="411.6666666666667" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="end">1</text>
+<polyline points="1280,355.0 1365.0,355.0 1365.0,670.0 1450,670.0" fill="none" stroke="#7b8794" stroke-width="1.6"/>
+<text x="1286" y="350.0" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">1</text>
+<text x="1444" y="665.0" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="end">0..*</text>
+<line x1="1600.0" y1="506" x2="1600.0" y2="552" stroke="#7b8794" stroke-width="1.6"/>
+<text x="1607.0" y="521" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">1</text>
+<text x="1607.0" y="547" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">0..*</text>
+<polyline points="1750,670.0 1818.0,670.0 1818.0,460.0 1920,460.0" fill="none" stroke="#7b8794" stroke-width="1.6"/>
+<text x="1756" y="665.0" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">0..*</text>
+<text x="1914" y="455.0" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="end">0..1</text>
+<polyline points="1750,472.5 1886.0,472.5 1886.0,1069.0 1920,1069.0" fill="none" stroke="#7b8794" stroke-width="1.6"/>
+<text x="1756" y="467.5" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">1</text>
+<text x="1914" y="1064.0" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="end">0..*</text>
+<line x1="2070.0" y1="1136" x2="2070.0" y2="1182" stroke="#7b8794" stroke-width="1.6"/>
+<text x="2077.0" y="1151" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">0..*</text>
+<text x="2077.0" y="1177" font-size="13" font-weight="bold" fill="#1f2933" text-anchor="start">1</text>
+<rect x="40" y="90" width="300" height="80" rx="6" fill="#ffffff" stroke="#2f9e5b" stroke-width="1.6"/>
+<path d="M40,120 V96 a6,6 0 0 1 6,-6 H334 a6,6 0 0 1 6,6 V120 Z" fill="#d9f2e3" stroke="#2f9e5b" stroke-width="1.6"/>
+<text x="190.0" y="110" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">role  (new)</text>
+<text x="50" y="137" font-size="13" fill="#1b7a43" font-weight="bold">id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="330" y="137" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK</text>
+<text x="50" y="158" font-size="13" fill="#1b7a43" font-weight="normal">name<tspan fill="#52606d" font-weight="normal"> : VARCHAR(50)</tspan></text>
+<text x="330" y="158" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">UQ</text>
+<rect x="40" y="216" width="300" height="80" rx="6" fill="#ffffff" stroke="#2f9e5b" stroke-width="1.6"/>
+<path d="M40,246 V222 a6,6 0 0 1 6,-6 H334 a6,6 0 0 1 6,6 V246 Z" fill="#d9f2e3" stroke="#2f9e5b" stroke-width="1.6"/>
+<text x="190.0" y="236" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">account_role  (new)</text>
+<text x="50" y="263" font-size="13" fill="#1b7a43" font-weight="bold">user_account_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="330" y="263" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK FK</text>
+<text x="50" y="284" font-size="13" fill="#1b7a43" font-weight="bold">role_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="330" y="284" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK FK</text>
+<rect x="40" y="342" width="300" height="185" rx="6" fill="#ffffff" stroke="#5b7fa6" stroke-width="1.6"/>
+<path d="M40,372 V348 a6,6 0 0 1 6,-6 H334 a6,6 0 0 1 6,6 V372 Z" fill="#dbe7f5" stroke="#5b7fa6" stroke-width="1.6"/>
+<text x="190.0" y="362" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">token</text>
+<text x="50" y="389" font-size="13" fill="#1f2933" font-weight="bold">id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="330" y="389" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK</text>
+<text x="50" y="410" font-size="13" fill="#1f2933" font-weight="normal">user_account_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="330" y="410" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">FK</text>
+<text x="50" y="431" font-size="13" fill="#1f2933" font-weight="normal">token_value<tspan fill="#52606d" font-weight="normal"> : VARCHAR(150)</tspan></text>
+<text x="330" y="431" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">UQ</text>
+<text x="50" y="452" font-size="13" fill="#1f2933" font-weight="normal">token_type<tspan fill="#52606d" font-weight="normal"> : VARCHAR(20)</tspan></text>
+<text x="50" y="473" font-size="13" fill="#1f2933" font-weight="normal">issued_at<tspan fill="#52606d" font-weight="normal"> : DATETIME</tspan></text>
+<text x="50" y="494" font-size="13" fill="#1f2933" font-weight="normal">expires_at<tspan fill="#52606d" font-weight="normal"> : DATETIME</tspan></text>
+<text x="50" y="515" font-size="13" fill="#1f2933" font-weight="normal">is_used<tspan fill="#52606d" font-weight="normal"> : BOOLEAN</tspan></text>
+<rect x="40" y="573" width="300" height="185" rx="6" fill="#ffffff" stroke="#5b7fa6" stroke-width="1.6"/>
+<path d="M40,603 V579 a6,6 0 0 1 6,-6 H334 a6,6 0 0 1 6,6 V603 Z" fill="#dbe7f5" stroke="#5b7fa6" stroke-width="1.6"/>
+<text x="190.0" y="593" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">invitation</text>
+<text x="50" y="620" font-size="13" fill="#1f2933" font-weight="bold">id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="330" y="620" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK</text>
+<text x="50" y="641" font-size="13" fill="#1f2933" font-weight="normal">inviter_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="330" y="641" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">FK</text>
+<text x="50" y="662" font-size="13" fill="#1f2933" font-weight="normal">invitee_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="330" y="662" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">FK</text>
+<text x="50" y="683" font-size="13" fill="#1f2933" font-weight="normal">invitee_email<tspan fill="#52606d" font-weight="normal"> : VARCHAR(150)</tspan></text>
+<text x="50" y="704" font-size="13" fill="#1f2933" font-weight="normal">status<tspan fill="#52606d" font-weight="normal"> : VARCHAR(20)</tspan></text>
+<text x="50" y="725" font-size="13" fill="#1b7a43" font-weight="normal">created_at<tspan fill="#52606d" font-weight="normal"> : DATETIME</tspan></text>
+<text x="50" y="746" font-size="13" fill="#1f2933" font-weight="normal">discount_valid_until<tspan fill="#52606d" font-weight="normal"> : DATETIME</tspan></text>
+<rect x="510" y="90" width="300" height="185" rx="6" fill="#ffffff" stroke="#5b7fa6" stroke-width="1.6"/>
+<path d="M510,120 V96 a6,6 0 0 1 6,-6 H804 a6,6 0 0 1 6,6 V120 Z" fill="#dbe7f5" stroke="#5b7fa6" stroke-width="1.6"/>
+<text x="660.0" y="110" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">user_account</text>
+<text x="520" y="137" font-size="13" fill="#1f2933" font-weight="bold">id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="800" y="137" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK</text>
+<text x="520" y="158" font-size="13" fill="#1f2933" font-weight="normal">email<tspan fill="#52606d" font-weight="normal"> : VARCHAR(150)</tspan></text>
+<text x="800" y="158" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">UQ</text>
+<text x="520" y="179" font-size="13" fill="#1f2933" font-weight="normal">password_hash<tspan fill="#52606d" font-weight="normal"> : VARCHAR(255)</tspan></text>
+<text x="520" y="200" font-size="13" fill="#1b7a43" font-weight="normal">date_of_birth<tspan fill="#52606d" font-weight="normal"> : DATE</tspan></text>
+<text x="520" y="221" font-size="13" fill="#1f2933" font-weight="normal">is_verified<tspan fill="#52606d" font-weight="normal"> : BOOLEAN</tspan></text>
+<text x="520" y="242" font-size="13" fill="#1f2933" font-weight="normal">is_blocked<tspan fill="#52606d" font-weight="normal"> : BOOLEAN</tspan></text>
+<text x="520" y="263" font-size="13" fill="#1f2933" font-weight="normal">created_at<tspan fill="#52606d" font-weight="normal"> : DATETIME</tspan></text>
+<rect x="510" y="321" width="300" height="227" rx="6" fill="#ffffff" stroke="#5b7fa6" stroke-width="1.6"/>
+<path d="M510,351 V327 a6,6 0 0 1 6,-6 H804 a6,6 0 0 1 6,6 V351 Z" fill="#dbe7f5" stroke="#5b7fa6" stroke-width="1.6"/>
+<text x="660.0" y="341" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">subscription</text>
+<text x="520" y="368" font-size="13" fill="#1f2933" font-weight="bold">id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="800" y="368" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK</text>
+<text x="520" y="389" font-size="13" fill="#1f2933" font-weight="normal">user_account_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="800" y="389" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">FK</text>
+<text x="520" y="410" font-size="13" fill="#1f2933" font-weight="normal">subscription_type_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="800" y="410" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">FK</text>
+<text x="520" y="431" font-size="13" fill="#1f2933" font-weight="normal">created_at<tspan fill="#52606d" font-weight="normal"> : DATETIME</tspan></text>
+<text x="520" y="452" font-size="13" fill="#1f2933" font-weight="normal">started_at<tspan fill="#52606d" font-weight="normal"> : DATETIME</tspan></text>
+<text x="520" y="473" font-size="13" fill="#1f2933" font-weight="normal">expires_at<tspan fill="#52606d" font-weight="normal"> : DATETIME</tspan></text>
+<text x="520" y="494" font-size="13" fill="#1b7a43" font-weight="normal">is_trial<tspan fill="#52606d" font-weight="normal"> : BOOLEAN</tspan></text>
+<text x="520" y="515" font-size="13" fill="#1b7a43" font-weight="normal">discount_percentage<tspan fill="#52606d" font-weight="normal"> : DECIMAL(5,2)</tspan></text>
+<text x="520" y="536" font-size="13" fill="#1b7a43" font-weight="normal">price_paid<tspan fill="#52606d" font-weight="normal"> : DECIMAL(6,2)</tspan></text>
+<rect x="510" y="594" width="300" height="101" rx="6" fill="#ffffff" stroke="#5b7fa6" stroke-width="1.6"/>
+<path d="M510,624 V600 a6,6 0 0 1 6,-6 H804 a6,6 0 0 1 6,6 V624 Z" fill="#dbe7f5" stroke="#5b7fa6" stroke-width="1.6"/>
+<text x="660.0" y="614" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">subscription_type</text>
+<text x="520" y="641" font-size="13" fill="#1f2933" font-weight="bold">id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="800" y="641" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK</text>
+<text x="520" y="662" font-size="13" fill="#1f2933" font-weight="normal">quality_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="800" y="662" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">FK UQ</text>
+<text x="520" y="683" font-size="13" fill="#1f2933" font-weight="normal">fixed_price<tspan fill="#52606d" font-weight="normal"> : DECIMAL(6,2)</tspan></text>
+<rect x="980" y="90" width="300" height="122" rx="6" fill="#ffffff" stroke="#5b7fa6" stroke-width="1.6"/>
+<path d="M980,120 V96 a6,6 0 0 1 6,-6 H1274 a6,6 0 0 1 6,6 V120 Z" fill="#dbe7f5" stroke="#5b7fa6" stroke-width="1.6"/>
+<text x="1130.0" y="110" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">age_category</text>
+<text x="990" y="137" font-size="13" fill="#1f2933" font-weight="bold">id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="1270" y="137" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK</text>
+<text x="990" y="158" font-size="13" fill="#1f2933" font-weight="normal">name<tspan fill="#52606d" font-weight="normal"> : VARCHAR(128)</tspan></text>
+<text x="1270" y="158" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">UQ</text>
+<text x="990" y="179" font-size="13" fill="#1f2933" font-weight="normal">min_age<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="990" y="200" font-size="13" fill="#1f2933" font-weight="normal">max_age<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<rect x="980" y="258" width="300" height="164" rx="6" fill="#ffffff" stroke="#5b7fa6" stroke-width="1.6"/>
+<path d="M980,288 V264 a6,6 0 0 1 6,-6 H1274 a6,6 0 0 1 6,6 V288 Z" fill="#dbe7f5" stroke="#5b7fa6" stroke-width="1.6"/>
+<text x="1130.0" y="278" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">profile</text>
+<text x="990" y="305" font-size="13" fill="#1f2933" font-weight="bold">id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="1270" y="305" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK</text>
+<text x="990" y="326" font-size="13" fill="#1f2933" font-weight="normal">account_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="1270" y="326" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">FK</text>
+<text x="990" y="347" font-size="13" fill="#1f2933" font-weight="normal">age_category_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="1270" y="347" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">FK</text>
+<text x="990" y="368" font-size="13" fill="#1f2933" font-weight="normal">profile_name<tspan fill="#52606d" font-weight="normal"> : VARCHAR(128)</tspan></text>
+<text x="990" y="389" font-size="13" fill="#1f2933" font-weight="normal">pin_hash<tspan fill="#52606d" font-weight="normal"> : VARCHAR(255)</tspan></text>
+<text x="990" y="410" font-size="13" fill="#1f2933" font-weight="normal">image_url<tspan fill="#52606d" font-weight="normal"> : VARCHAR(255)</tspan></text>
+<rect x="980" y="468" width="300" height="122" rx="6" fill="#ffffff" stroke="#5b7fa6" stroke-width="1.6"/>
+<path d="M980,498 V474 a6,6 0 0 1 6,-6 H1274 a6,6 0 0 1 6,6 V498 Z" fill="#dbe7f5" stroke="#5b7fa6" stroke-width="1.6"/>
+<text x="1130.0" y="488" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">watchlist</text>
+<text x="990" y="515" font-size="13" fill="#1f2933" font-weight="bold">id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="1270" y="515" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK</text>
+<text x="990" y="536" font-size="13" fill="#1f2933" font-weight="normal">profile_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="1270" y="536" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">FK</text>
+<text x="990" y="557" font-size="13" fill="#1f2933" font-weight="normal">title_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="1270" y="557" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">FK</text>
+<text x="990" y="578" font-size="13" fill="#1f2933" font-weight="normal">added_at<tspan fill="#52606d" font-weight="normal"> : DATETIME</tspan></text>
+<rect x="980" y="636" width="300" height="80" rx="6" fill="#ffffff" stroke="#2f9e5b" stroke-width="1.6"/>
+<path d="M980,666 V642 a6,6 0 0 1 6,-6 H1274 a6,6 0 0 1 6,6 V666 Z" fill="#d9f2e3" stroke="#2f9e5b" stroke-width="1.6"/>
+<text x="1130.0" y="656" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">title_quality  (new)</text>
+<text x="990" y="683" font-size="13" fill="#1b7a43" font-weight="bold">title_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="1270" y="683" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK FK</text>
+<text x="990" y="704" font-size="13" fill="#1b7a43" font-weight="bold">quality_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="1270" y="704" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK FK</text>
+<rect x="980" y="762" width="300" height="101" rx="6" fill="#ffffff" stroke="#2f9e5b" stroke-width="1.6"/>
+<path d="M980,792 V768 a6,6 0 0 1 6,-6 H1274 a6,6 0 0 1 6,6 V792 Z" fill="#d9f2e3" stroke="#2f9e5b" stroke-width="1.6"/>
+<text x="1130.0" y="782" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">quality  (new)</text>
+<text x="990" y="809" font-size="13" fill="#1b7a43" font-weight="bold">id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="1270" y="809" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK</text>
+<text x="990" y="830" font-size="13" fill="#1b7a43" font-weight="normal">code<tspan fill="#52606d" font-weight="normal"> : VARCHAR(8)</tspan></text>
+<text x="1270" y="830" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">UQ</text>
+<text x="990" y="851" font-size="13" fill="#1b7a43" font-weight="normal">resolution<tspan fill="#52606d" font-weight="normal"> : VARCHAR(20)</tspan></text>
+<rect x="1450" y="90" width="300" height="80" rx="6" fill="#ffffff" stroke="#5b7fa6" stroke-width="1.6"/>
+<path d="M1450,120 V96 a6,6 0 0 1 6,-6 H1744 a6,6 0 0 1 6,6 V120 Z" fill="#dbe7f5" stroke="#5b7fa6" stroke-width="1.6"/>
+<text x="1600.0" y="110" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">genre</text>
+<text x="1460" y="137" font-size="13" fill="#1f2933" font-weight="bold">id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="1740" y="137" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK</text>
+<text x="1460" y="158" font-size="13" fill="#1f2933" font-weight="normal">name<tspan fill="#52606d" font-weight="normal"> : VARCHAR(128)</tspan></text>
+<text x="1740" y="158" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">UQ</text>
+<rect x="1450" y="216" width="300" height="80" rx="6" fill="#ffffff" stroke="#5b7fa6" stroke-width="1.6"/>
+<path d="M1450,246 V222 a6,6 0 0 1 6,-6 H1744 a6,6 0 0 1 6,6 V246 Z" fill="#dbe7f5" stroke="#5b7fa6" stroke-width="1.6"/>
+<text x="1600.0" y="236" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">title_genre</text>
+<text x="1460" y="263" font-size="13" fill="#1f2933" font-weight="bold">title_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="1740" y="263" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK FK</text>
+<text x="1460" y="284" font-size="13" fill="#1f2933" font-weight="bold">genre_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="1740" y="284" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK FK</text>
+<rect x="1450" y="342" width="300" height="164" rx="6" fill="#ffffff" stroke="#5b7fa6" stroke-width="1.6"/>
+<path d="M1450,372 V348 a6,6 0 0 1 6,-6 H1744 a6,6 0 0 1 6,6 V372 Z" fill="#dbe7f5" stroke="#5b7fa6" stroke-width="1.6"/>
+<text x="1600.0" y="362" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">title</text>
+<text x="1460" y="389" font-size="13" fill="#1f2933" font-weight="bold">id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="1740" y="389" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK</text>
+<text x="1460" y="410" font-size="13" fill="#1f2933" font-weight="normal">title_name<tspan fill="#52606d" font-weight="normal"> : VARCHAR(200)</tspan></text>
+<text x="1460" y="431" font-size="13" fill="#1f2933" font-weight="normal">title_type<tspan fill="#52606d" font-weight="normal"> : VARCHAR(10)</tspan></text>
+<text x="1460" y="452" font-size="13" fill="#1f2933" font-weight="normal">description<tspan fill="#52606d" font-weight="normal"> : TEXT</tspan></text>
+<text x="1460" y="473" font-size="13" fill="#1f2933" font-weight="normal">min_age<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="1460" y="494" font-size="13" fill="#1f2933" font-weight="normal">tmdb_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="1740" y="494" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">UQ</text>
+<rect x="1450" y="552" width="300" height="206" rx="6" fill="#ffffff" stroke="#5b7fa6" stroke-width="1.6"/>
+<path d="M1450,582 V558 a6,6 0 0 1 6,-6 H1744 a6,6 0 0 1 6,6 V582 Z" fill="#dbe7f5" stroke="#5b7fa6" stroke-width="1.6"/>
+<text x="1600.0" y="572" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">watch_history</text>
+<text x="1460" y="599" font-size="13" fill="#1f2933" font-weight="bold">id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="1740" y="599" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK</text>
+<text x="1460" y="620" font-size="13" fill="#1f2933" font-weight="normal">profile_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="1740" y="620" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">FK</text>
+<text x="1460" y="641" font-size="13" fill="#1f2933" font-weight="normal">title_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="1740" y="641" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">FK</text>
+<text x="1460" y="662" font-size="13" fill="#1b7a43" font-weight="normal">episode_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="1740" y="662" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">FK</text>
+<text x="1460" y="683" font-size="13" fill="#1f2933" font-weight="normal">watched_at<tspan fill="#52606d" font-weight="normal"> : DATETIME</tspan></text>
+<text x="1460" y="704" font-size="13" fill="#1f2933" font-weight="normal">last_known_position<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="1460" y="725" font-size="13" fill="#1f2933" font-weight="normal">is_finished<tspan fill="#52606d" font-weight="normal"> : BOOLEAN</tspan></text>
+<text x="1460" y="746" font-size="13" fill="#1f2933" font-weight="normal">has_user_stopped<tspan fill="#52606d" font-weight="normal"> : BOOLEAN</tspan></text>
+<rect x="1920" y="90" width="300" height="80" rx="6" fill="#ffffff" stroke="#5b7fa6" stroke-width="1.6"/>
+<path d="M1920,120 V96 a6,6 0 0 1 6,-6 H2214 a6,6 0 0 1 6,6 V120 Z" fill="#dbe7f5" stroke="#5b7fa6" stroke-width="1.6"/>
+<text x="2070.0" y="110" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">series</text>
+<text x="1930" y="137" font-size="13" fill="#1f2933" font-weight="bold">id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="2210" y="137" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK</text>
+<text x="1930" y="158" font-size="13" fill="#1f2933" font-weight="normal">title_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="2210" y="158" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">FK UQ</text>
+<rect x="1920" y="216" width="300" height="101" rx="6" fill="#ffffff" stroke="#5b7fa6" stroke-width="1.6"/>
+<path d="M1920,246 V222 a6,6 0 0 1 6,-6 H2214 a6,6 0 0 1 6,6 V246 Z" fill="#dbe7f5" stroke="#5b7fa6" stroke-width="1.6"/>
+<text x="2070.0" y="236" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">season</text>
+<text x="1930" y="263" font-size="13" fill="#1f2933" font-weight="bold">id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="2210" y="263" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK</text>
+<text x="1930" y="284" font-size="13" fill="#1f2933" font-weight="normal">series_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="2210" y="284" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">FK</text>
+<text x="1930" y="305" font-size="13" fill="#1b7a43" font-weight="normal">season_number<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<rect x="1920" y="363" width="300" height="164" rx="6" fill="#ffffff" stroke="#5b7fa6" stroke-width="1.6"/>
+<path d="M1920,393 V369 a6,6 0 0 1 6,-6 H2214 a6,6 0 0 1 6,6 V393 Z" fill="#dbe7f5" stroke="#5b7fa6" stroke-width="1.6"/>
+<text x="2070.0" y="383" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">episode</text>
+<text x="1930" y="410" font-size="13" fill="#1f2933" font-weight="bold">id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="2210" y="410" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK</text>
+<text x="1930" y="431" font-size="13" fill="#1f2933" font-weight="normal">season_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="2210" y="431" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">FK</text>
+<text x="1930" y="452" font-size="13" fill="#1f2933" font-weight="normal">episode_number<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="1930" y="473" font-size="13" fill="#1f2933" font-weight="normal">episode_name<tspan fill="#52606d" font-weight="normal"> : VARCHAR(150)</tspan></text>
+<text x="1930" y="494" font-size="13" fill="#1f2933" font-weight="normal">episode_description<tspan fill="#52606d" font-weight="normal"> : TEXT</tspan></text>
+<text x="1930" y="515" font-size="13" fill="#1f2933" font-weight="normal">duration_in_minutes<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<rect x="1920" y="573" width="300" height="164" rx="6" fill="#ffffff" stroke="#5b7fa6" stroke-width="1.6"/>
+<path d="M1920,603 V579 a6,6 0 0 1 6,-6 H2214 a6,6 0 0 1 6,6 V603 Z" fill="#dbe7f5" stroke="#5b7fa6" stroke-width="1.6"/>
+<text x="2070.0" y="593" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">subtitles</text>
+<text x="1930" y="620" font-size="13" fill="#1f2933" font-weight="bold">id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="2210" y="620" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK</text>
+<text x="1930" y="641" font-size="13" fill="#1b7a43" font-weight="normal">film_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="2210" y="641" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">FK</text>
+<text x="1930" y="662" font-size="13" fill="#1f2933" font-weight="normal">episode_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="2210" y="662" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">FK</text>
+<text x="1930" y="683" font-size="13" fill="#1f2933" font-weight="normal">language_code<tspan fill="#52606d" font-weight="normal"> : VARCHAR(8)</tspan></text>
+<text x="1930" y="704" font-size="13" fill="#1f2933" font-weight="normal">subtitle_url<tspan fill="#52606d" font-weight="normal"> : TEXT</tspan></text>
+<text x="1930" y="725" font-size="13" fill="#1f2933" font-weight="normal">is_caption<tspan fill="#52606d" font-weight="normal"> : BOOLEAN</tspan></text>
+<rect x="1920" y="783" width="300" height="143" rx="6" fill="#ffffff" stroke="#5b7fa6" stroke-width="1.6"/>
+<path d="M1920,813 V789 a6,6 0 0 1 6,-6 H2214 a6,6 0 0 1 6,6 V813 Z" fill="#dbe7f5" stroke="#5b7fa6" stroke-width="1.6"/>
+<text x="2070.0" y="803" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">film</text>
+<text x="1930" y="830" font-size="13" fill="#1f2933" font-weight="bold">id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="2210" y="830" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK</text>
+<text x="1930" y="851" font-size="13" fill="#1f2933" font-weight="normal">title_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="2210" y="851" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">FK UQ</text>
+<text x="1930" y="872" font-size="13" fill="#1f2933" font-weight="normal">duration_in_minutes<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="1930" y="893" font-size="13" fill="#1f2933" font-weight="normal">release_date<tspan fill="#52606d" font-weight="normal"> : DATE</tspan></text>
+<text x="1930" y="914" font-size="13" fill="#1f2933" font-weight="normal">director<tspan fill="#52606d" font-weight="normal"> : VARCHAR(128)</tspan></text>
+<rect x="1920" y="972" width="300" height="164" rx="6" fill="#ffffff" stroke="#2f9e5b" stroke-width="1.6"/>
+<path d="M1920,1002 V978 a6,6 0 0 1 6,-6 H2214 a6,6 0 0 1 6,6 V1002 Z" fill="#d9f2e3" stroke="#2f9e5b" stroke-width="1.6"/>
+<text x="2070.0" y="992" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">external_rating  (new)</text>
+<text x="1930" y="1019" font-size="13" fill="#1b7a43" font-weight="bold">id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="2210" y="1019" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK</text>
+<text x="1930" y="1040" font-size="13" fill="#1b7a43" font-weight="normal">title_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="2210" y="1040" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">FK</text>
+<text x="1930" y="1061" font-size="13" fill="#1b7a43" font-weight="normal">rating_source_id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="2210" y="1061" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">FK</text>
+<text x="1930" y="1082" font-size="13" fill="#1b7a43" font-weight="normal">rating<tspan fill="#52606d" font-weight="normal"> : DECIMAL(3,1)</tspan></text>
+<text x="1930" y="1103" font-size="13" fill="#1b7a43" font-weight="normal">vote_count<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="1930" y="1124" font-size="13" fill="#1b7a43" font-weight="normal">fetched_at<tspan fill="#52606d" font-weight="normal"> : DATETIME</tspan></text>
+<rect x="1920" y="1182" width="300" height="101" rx="6" fill="#ffffff" stroke="#2f9e5b" stroke-width="1.6"/>
+<path d="M1920,1212 V1188 a6,6 0 0 1 6,-6 H2214 a6,6 0 0 1 6,6 V1212 Z" fill="#d9f2e3" stroke="#2f9e5b" stroke-width="1.6"/>
+<text x="2070.0" y="1202" font-size="15" font-weight="bold" fill="#1f2933" text-anchor="middle">rating_source  (new)</text>
+<text x="1930" y="1229" font-size="13" fill="#1b7a43" font-weight="bold">id<tspan fill="#52606d" font-weight="normal"> : INT</tspan></text>
+<text x="2210" y="1229" font-size="11" font-weight="bold" fill="#a3541b" text-anchor="end">PK</text>
+<text x="1930" y="1250" font-size="13" fill="#1b7a43" font-weight="normal">name<tspan fill="#52606d" font-weight="normal"> : VARCHAR(50)</tspan></text>
+<text x="2210" y="1250" font-size="11" font-weight="bold" fill="#3e6a99" text-anchor="end">UQ</text>
+<text x="1930" y="1271" font-size="13" fill="#1b7a43" font-weight="normal">base_url<tspan fill="#52606d" font-weight="normal"> : VARCHAR(255)</tspan></text>
+</svg>
