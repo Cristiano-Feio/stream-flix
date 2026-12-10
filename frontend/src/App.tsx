@@ -46,7 +46,7 @@ function AppContent() {
       {isLoggedIn && selectedProfile && (
         <Header
           currentPage={""}          // Can remove this prop later or derive from route
-          onNavigate={() => { }}     // will be replaced by <Link> or useNavigate
+          onNavigate={(page) => navigate(page === "home" ? "/" : `/${page}`)}    // will be replaced by <Link> or useNavigate
           onSwitchProfile={handleSwitchProfile}
           onLogout={handleLogout}
         />
