@@ -50,56 +50,6 @@ All accounts use the password `password123`.
 | `Ctrl+C` or `docker compose down` | Stop everything (data is kept) |
 | `docker compose down -v` | Stop and delete the database; test data is reloaded on the next start |
 
-## Project structure
-
-This is exactly what the VS Code sidebar shows, in the same order (folders first, then files, A to Z).
-
-```
-streamflix/
-├── .vscode/                    editor settings (hides files you never edit, see below)
-├── api/                        Symfony (PHP) backend
-│   ├── config/                 Symfony settings
-│   │   ├── packages/           settings per package (security, database, mail, ...)
-│   │   ├── routes.yaml         tells Symfony to find routes in src/Controller
-│   │   └── services.yaml       how services get their dependencies
-│   ├── database/
-│   │   ├── migrations/         database schema changes
-│   │   └── seed.sql            test data, loaded on first start
-│   ├── docker/                 Dockerfile, its ignore list, and entrypoint.sh (runs at start)
-│   ├── src/
-│   │   ├── Controller/         API endpoints (receive requests, return JSON)
-│   │   ├── Entity/             database tables as PHP classes
-│   │   ├── Enum/               fixed lists of values (title type, token type, ...)
-│   │   ├── Repository/         database queries
-│   │   └── Service/            business logic; Interface/ holds the interfaces
-│   ├── tests/
-│   │   ├── Functional/         tests that call the API endpoints
-│   │   ├── Unit/               tests for single services
-│   │   └── bootstrap.php       test setup
-│   ├── .env                    settings and keys the API reads
-│   ├── .env.test               extra settings used only when running tests
-│   ├── composer.json           PHP packages the API uses
-│   └── phpunit.xml.dist        test settings
-├── frontend/                   React app (Vite)
-│   ├── docker/                 Dockerfile and its ignore list for the frontend
-│   ├── src/
-│   │   ├── api/client.ts       the one place that calls the API
-│   │   ├── components/         shared pieces (header, rows, banner); ui/ has buttons and inputs
-│   │   ├── context/            login state shared across pages
-│   │   ├── pages/              one file per screen
-│   │   ├── App.tsx             the routes: which page shows for which URL
-│   │   ├── index.css           all styling
-│   │   └── main.tsx            starts the app
-│   ├── index.html              the page the app loads into
-│   ├── package.json            JavaScript packages the app uses
-│   └── vite.config.js          dev server settings
-├── .gitignore                  files git leaves out
-├── docker-compose.yml          starts the database, API, frontend and phpMyAdmin
-└── README.md
-```
-
-`.vscode/settings.json` hides files you never edit from the sidebar: installed packages (`vendor/`, `node_modules/`), caches (`var/`), lock files, the generated JWT keys and Symfony framework files (`bin/`, `public/`, `Kernel.php`, ...). They still exist and the app needs them. To show one again, remove its line from that file.
-
 ## Troubleshooting
 
 - **Containers won't start:** check that Docker Desktop is running and that ports 5173, 8080, 8081 and 3307 are free.
