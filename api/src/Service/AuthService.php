@@ -14,7 +14,8 @@ final class AuthService
         private readonly UserAccountRepository $userAccountRepository,
         private readonly EntityManagerInterface $entityManager,
         private readonly TokenService $tokenService,
-        private readonly EmailService $emailService
+        private readonly EmailService $emailService,
+        private readonly StoredProcedureCaller $procedures
     ) {}
 
     public function registerAccount(string $email, string $password, string $dateOfBirth, ?string $profileName = null): array
@@ -47,27 +48,28 @@ final class AuthService
             throw new \InvalidArgumentException('Email already registered');
         }
 
-        // Create account
-        $account = new UserAccount();
-        $account->setEmail($email);
-        $account->setPasswordHash(password_hash($password, PASSWORD_BCRYPT));
-        $account->setIsVerified(false);
-        $account->setIsBlocked(false);
+        $passwordHash = password_hash($password, PASSWORD_BCRYPT);
 
-        $this->entityManager->persist($account);
-        $this->entityManager->flush();
+        // Account and default profile together, or neither.
+        // The account is created by sp_register_account: the API's database account
+        // cannot write user_account.password_hash itself.
+        [$account, $profile] = $this->entityManager->wrapInTransaction(
+            function () use ($email, $passwordHash, $profileName, $age): array {
+                $accountId = (int) $this->procedures->fetchValue('sp_register_account', [$email, $passwordHash]);
+                $account = $this->userAccountRepository->find($accountId);
+
+                $profile = new Profile();
+                $profile->setProfileName($profileName ?? 'Profile 1');
+                $profile->setAgeCategory($this->determineAgeCategory($age));
+                $profile->setAccount($account);
+                $this->entityManager->persist($profile);
+
+                return [$account, $profile];
+            }
+        );
 
         // Generate verification token
         $token = $this->tokenService->generateToken($email, TokenType::VERIFICATION, 24);
-
-        // Create default profile
-        $profile = new Profile();
-        $profile->setProfileName($profileName ?? 'Profile 1');
-        $profile->setAgeCategory($this->determineAgeCategory($age));
-        $profile->setAccount($account);
-
-        $this->entityManager->persist($profile);
-        $this->entityManager->flush();
 
         // Send verification email
         $this->emailService->sendVerificationEmail($account->getEmail(), $token->getTokenValue());
@@ -92,11 +94,15 @@ final class AuthService
             throw new \InvalidArgumentException('Email and password are required');
         }
 
-        $account = $this->userAccountRepository->findOneBy(['email' => $email]);
+        // The hash of this one account, through sp_get_login_credentials: the API's database
+        // account cannot SELECT user_account.password_hash.
+        $credentials = $this->procedures->fetchRow('sp_get_login_credentials', [$email]);
 
-        if (!$account || !password_verify($password, $account->getPasswordHash())) {
+        if (!$credentials || !password_verify($password, $credentials['password_hash'])) {
             throw new \InvalidArgumentException('Invalid credentials');
         }
+
+        $account = $this->userAccountRepository->find((int) $credentials['account_id']);
 
         if ($account->isBlocked()) {
             throw new \RuntimeException('Account is blocked');

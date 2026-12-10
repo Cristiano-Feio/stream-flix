@@ -9,6 +9,7 @@ services:
     exclude:
       - '../src/Entity/'
       - '../src/Kernel.php'
+      - '../src/Service/Exception/'
 
   # When a class asks for TmdbClientInterface, give it TmdbClient
   App\Service\Interface\TmdbClientInterface: '@App\Service\TmdbClient'

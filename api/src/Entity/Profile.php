@@ -6,9 +6,14 @@ use App\Entity\UserAccount;
 use App\Repository\ProfileRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
-use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
+/**
+ * The profile table also has password_hash (the PIN). It is deliberately NOT mapped here:
+ * the API's database account has no right on that column. The PIN is set through
+ * sp_set_profile_pin and read only as yes/no through vw_api_profile_pin_status (see ProfileService).
+ * DatabaseOnlyColumnsListener tells Doctrine's schema tools that the column exists.
+ */
 #[ORM\Entity(repositoryClass: ProfileRepository::class)]
 class Profile
 {
@@ -19,9 +24,6 @@ class Profile
 
     #[ORM\Column(length: 128)]
     private ?string $profileName = null;
-
-    #[ORM\Column(type: Types::TEXT, nullable: true)]
-    private ?string $passwordHash = null;
 
     /**
      * @var Collection<int, Watchlist>
@@ -64,18 +66,6 @@ class Profile
     public function setProfileName(string $profileName): static
     {
         $this->profileName = $profileName;
-
-        return $this;
-    }
-
-    public function getPasswordHash(): ?string
-    {
-        return $this->passwordHash;
-    }
-
-    public function setPasswordHash(string $passwordHash): static
-    {
-        $this->passwordHash = $passwordHash;
 
         return $this;
     }

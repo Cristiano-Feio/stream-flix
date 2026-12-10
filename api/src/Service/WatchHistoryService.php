@@ -37,11 +37,8 @@ class WatchHistoryService
     public function updateProgress(WatchHistory $history, int $position, bool $finished = false): void
     {
         $history->setLastKnownPosition($position);
+        // A finished title leaves the watchlist through the database trigger trg_watch_history_finished_update.
         $history->setIsFinished($finished);
-
-        if ($finished) {
-            $this->removeFromWatchlistWhenFinished($history);
-        }
 
         $this->em->flush();
     }
@@ -59,19 +56,6 @@ class WatchHistoryService
             'isFinished' => true
         ]);
         return $history !== null;
-    }
-
-    private function removeFromWatchlistWhenFinished(WatchHistory $history): void
-    {
-        $profile = $history->getProfile();
-        $title = $history->getTitle();
-
-        foreach ($profile->getWatchlistItems() as $item) {
-            if ($item->getTitle()->getId() === $title->getId()) {
-                $this->em->remove($item);
-                break;
-            }
-        }
     }
 
     public function startWatchingById(int $profileId, int $titleId): WatchHistory
@@ -102,11 +86,8 @@ class WatchHistoryService
         }
 
         if ($finished !== null) {
+            // A finished title leaves the watchlist through the database trigger trg_watch_history_finished_update.
             $watchHistory->setIsFinished($finished);
-
-            if ($finished === true) {
-                $this->removeFromWatchlistWhenFinished($watchHistory);
-            }
         }
 
         $this->em->flush();

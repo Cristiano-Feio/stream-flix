@@ -26,7 +26,26 @@ Then open **http://localhost:5173** and log in with `alice@streamflix.com` / `pa
 | phpMyAdmin | http://localhost:8080 |
 | Database (DBeaver, DataGrip) | `localhost:3307`, database `streamflixDB` |
 
-Database user: `SDB_usr`, password: `SDB_secretpwd`.
+Database user for you (phpMyAdmin, DBeaver): `SDB_usr`, password: `SDB_secretpwd`.
+
+## Database accounts
+
+Each program connects with its own account and only the rights it needs. See section 6 of [docs/database-objects.md](docs/database-objects.md).
+
+| Account | Password | Used by |
+| --- | --- | --- |
+| `SDB_usr` | `SDB_secretpwd` | you, in phpMyAdmin or DBeaver |
+| `api_user_account` | `Api_user_pwd1` | the running API: no schema changes, passwords and payments only through views and procedures |
+| `streamflix_migrator` | `Migrator_pwd1` | the `migrate` service: migrations and test data |
+
+On start, docker compose runs `db` → `migrate` (runs the migrations and loads the test data, then stops) → `db-init` (grants rights, then stops) → `php` (the API).
+
+The API account cannot change the schema, so run migration commands in the `migrate` service:
+
+```
+docker compose run --rm migrate                                              # run new migrations
+docker compose run --rm --entrypoint "" migrate php bin/console make:migration  # generate a migration
+```
 
 ## Test accounts
 
@@ -43,18 +62,29 @@ All accounts use the password `password123`.
 | grace@streamflix.com | verified, 2 profiles |
 | henry@streamflix.com | blocked, login is refused |
 
+## Employee database accounts
+
+Employees connect to the database (`localhost:3307`) with their own account. Each account has a role that only allows views, never the tables themselves. See [docs/database-objects.md](docs/database-objects.md) for the views, triggers, stored procedure and the reasoning behind them.
+
+| User | Password | Role | Can |
+| --- | --- | --- | --- |
+| `emp_junior` | `Junior_pwd1` | junior | read account status and the catalogue |
+| `emp_mid` | `Mid_pwd1` | mid-level | also read profiles, viewing activity, watch lists, plans and invitations (no prices or discounts); block or unblock accounts |
+| `emp_senior` | `Senior_pwd1` | senior | also read prices, discounts and revenue; activate an invitation discount |
+
 ## Stopping and resetting
 
 | Command | What it does |
 | --- | --- |
 | `Ctrl+C` or `docker compose down` | Stop everything (data is kept) |
-| `docker compose down -v` | Stop and delete the database; test data is reloaded on the next start |
+| `docker compose down -v` | Stop and delete the database; accounts and test data are recreated on the next start |
 
 ## Troubleshooting
 
 - **Containers won't start:** check that Docker Desktop is running and that ports 5173, 8080, 8081 and 3307 are free.
 - **API errors right after starting:** the first start is slow; wait for `Starting Apache` in the log.
-- **Something else is wrong:** look at the logs with `docker compose logs php` (or `db`, `frontend`), or reset with `docker compose down -v` and start again.
+- **API says `Access denied for user 'api_user_account'`:** the database was created before the separate accounts existed. Reset it once with `docker compose down -v` and start again.
+- **Something else is wrong:** look at the logs with `docker compose logs php` (or `migrate`, `db-init`, `db`, `frontend`), or reset with `docker compose down -v` and start again.
 
 ## Credits
 

@@ -1,0 +1,206 @@
+STREAMFLIX - HOW TO TEST THE EMPLOYEE DATABASE ROLES
+=====================================================
+
+These tests check that each employee role can do exactly what it is allowed
+to do, and is refused everything else.
+
+  Role        Login        Password
+  ----------  -----------  -----------
+  junior      emp_junior   Junior_pwd1
+  mid-level   emp_mid      Mid_pwd1
+  senior      emp_senior   Senior_pwd1
+
+Passing means:
+  - every query marked WORKS returns rows (or "Query OK"), and
+  - every query marked DENIED shows an error containing "denied".
+
+
+-----------------------------------------------------------------------
+STEP 0 - START THE PROJECT
+-----------------------------------------------------------------------
+
+In a terminal, in the project folder:
+
+    docker compose up --build
+
+Wait until the log shows "Starting Apache". Leave this terminal running
+and open a second terminal for the tests.
+
+Only if the logins below say "Access denied for user": the database was
+created before the roles existed. Reset it once (this deletes the local
+database; the test data is loaded again automatically):
+
+    docker compose down -v
+    docker compose up --build
+
+
+-----------------------------------------------------------------------
+HOW TO RUN A QUERY
+-----------------------------------------------------------------------
+
+Log in as an employee:
+
+    docker exec -it DataBase mariadb -uemp_junior -pJunior_pwd1 streamflixDB
+
+You now see the prompt:  MariaDB [streamflixDB]>
+Type a query, end it with ;  and press Enter.
+Type  exit  to log out.
+
+
+-----------------------------------------------------------------------
+TEST 1 - JUNIOR (first-line helpdesk, read only)
+-----------------------------------------------------------------------
+
+Log in:
+
+    docker exec -it DataBase mariadb -uemp_junior -pJunior_pwd1 streamflixDB
+
+1.1  SHOW TABLES;
+     WORKS - shows only 2 views:
+         vw_junior_accounts
+         vw_junior_catalogue
+
+1.2  SELECT * FROM vw_junior_accounts;
+     WORKS - list of 8 accounts with email, verified, blocked,
+     number of profiles. No password, no money.
+
+1.3  SELECT * FROM vw_junior_catalogue;
+     WORKS - list of titles and genres.
+
+1.4  SELECT * FROM user_account;
+     DENIED - ERROR 1142 ... SELECT command denied ... for table user_account
+     (no direct access to tables)
+
+1.5  SELECT * FROM vw_mid_profiles;
+     DENIED - ERROR 1142 ... SELECT command denied
+     (a mid-level view)
+
+     exit
+
+
+-----------------------------------------------------------------------
+TEST 2 - MID-LEVEL (second-line support, no financial data)
+-----------------------------------------------------------------------
+
+Log in:
+
+    docker exec -it DataBase mariadb -uemp_mid -pMid_pwd1 streamflixDB
+
+2.1  SHOW TABLES;
+     WORKS - shows 8 views: the 2 junior views plus
+         vw_mid_account_status, vw_mid_invitations, vw_mid_profiles,
+         vw_mid_subscriptions, vw_mid_watch_activity, vw_mid_watchlist
+
+2.2  SELECT * FROM vw_junior_accounts;
+     WORKS - mid-level includes everything junior has.
+
+2.3  SELECT * FROM vw_mid_subscriptions;
+     WORKS - plan and dates, but NO price column (no financial data).
+
+2.4  SELECT * FROM vw_mid_watch_activity;
+     WORKS - what each profile watched.
+
+2.5  SELECT * FROM vw_senior_subscription_finance;
+     DENIED - ERROR 1142 ... SELECT command denied
+     (financial data is for seniors only)
+
+2.6  Block an account, check it, then unblock it again:
+
+         UPDATE vw_mid_account_status SET is_blocked = 1 WHERE account_id = 7;
+         SELECT account_id, email, is_blocked FROM vw_mid_account_status WHERE account_id = 7;
+
+     WORKS - grace@streamflix.com now shows is_blocked = 1
+
+         UPDATE vw_mid_account_status SET is_blocked = 0 WHERE account_id = 7;
+
+     WORKS - Grace is unblocked again. (Do not skip this line, or Grace
+     cannot log in to the app.)
+
+2.7  UPDATE vw_mid_account_status SET email = 'x@y.z' WHERE account_id = 7;
+     DENIED - ERROR 1143 ... UPDATE command denied ... for column 'email'
+     (mid-level may change is_blocked and nothing else)
+
+2.8  CALL sp_activate_invitation_discount(1, 2);
+     DENIED - ERROR 1370 ... execute command denied
+     (only seniors may activate a discount)
+
+     exit
+
+
+-----------------------------------------------------------------------
+TEST 3 - SENIOR (team lead / finance)
+-----------------------------------------------------------------------
+
+Log in:
+
+    docker exec -it DataBase mariadb -uemp_senior -pSenior_pwd1 streamflixDB
+
+3.1  SHOW TABLES;
+     WORKS - shows 11 views: the 8 mid-level views plus
+         vw_senior_invitation_discounts, vw_senior_revenue_per_plan,
+         vw_senior_subscription_finance
+
+3.2  SELECT account_id, email, plan, list_price, active_discount_percentage, price_to_pay
+     FROM vw_senior_subscription_finance;
+     WORKS - prices, discounts and the amount to pay.
+
+3.3  SELECT * FROM vw_senior_revenue_per_plan;
+     WORKS - but returns no rows ("Empty set"): it only counts active
+     subscriptions, and all subscriptions in the test data expired in 2024.
+
+3.4  SELECT COUNT(*) FROM vw_mid_watch_activity;
+     WORKS - senior includes everything mid-level has.
+
+3.5  UPDATE user_account SET discount_percentage = 50 WHERE id = 1;
+     DENIED - ERROR 1142 ... UPDATE command denied ... for table user_account
+     (even a senior cannot change a discount directly)
+
+3.6  SELECT password_hash FROM user_account;
+     DENIED - ERROR 1142 ... SELECT command denied
+     (nobody sees password hashes)
+
+3.7  CALL sp_activate_invitation_discount(999, 2);
+     ERROR 1644 ... Invitation not found
+     This error is GOOD: it comes from inside the procedure, so the senior
+     was allowed to run it. Invitation 999 does not exist, so nothing
+     changed. Compare with test 2.8, where mid-level was not even allowed
+     to start the procedure ("execute command denied").
+
+     exit
+
+
+-----------------------------------------------------------------------
+RESULT CHECKLIST
+-----------------------------------------------------------------------
+
+  Test                                         Junior   Mid      Senior
+  -------------------------------------------  -------  -------  -------
+  Number of views (SHOW TABLES)                2        8        11
+  Read its own views                           works    works    works
+  Read a table directly                        denied   -        denied
+  Read the next level's view                   denied   denied   -
+  Subscriptions without price                  -        works    -
+  Block / unblock an account                   -        works    -
+  Change an email                              -        denied   -
+  Run the discount procedure                   -        denied   allowed
+  Read prices and discounts                    -        -        works
+  Set a discount directly in the table         -        -        denied
+  Read password hashes                         -        -        denied
+
+
+-----------------------------------------------------------------------
+ALTERNATIVE - DBEAVER OR DATAGRIP
+-----------------------------------------------------------------------
+
+Create a new MariaDB/MySQL connection:
+
+  Host:      localhost
+  Port:      3307
+  Database:  streamflixDB
+  User:      emp_junior, emp_mid or emp_senior
+  Password:  see the table at the top
+
+Then run the same queries in the SQL editor. Make one connection per role.
+
+The rights, views and procedures behind these tests are explained in
+docs/database-objects.md.

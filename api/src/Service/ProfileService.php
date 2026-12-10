@@ -11,11 +11,18 @@ final class ProfileService
 {
     public function __construct(
         private readonly ProfileRepository $profileRepository,
-        private readonly EntityManagerInterface $entityManager
+        private readonly EntityManagerInterface $entityManager,
+        private readonly StoredProcedureCaller $procedures
     ) {}
 
     public function getProfilesByAccount(UserAccount $account): array
     {
+        // "Has a PIN" comes from a view: the API's database account cannot read the PIN hash.
+        $hasPin = $this->entityManager->getConnection()->fetchAllKeyValue(
+            'SELECT profile_id, has_pin FROM vw_api_profile_pin_status WHERE account_id = ?',
+            [$account->getId()]
+        );
+
         $profiles = $account->getProfiles();
         $data = [];
 
@@ -25,7 +32,7 @@ final class ProfileService
                 'name' => $profile->getProfileName(),
                 'ageCategory' => $profile->getAgeCategory(),
                 'imageUrl' => $profile->getImageUrl(),
-                'hasPin' => !empty($profile->getPasswordHash())
+                'hasPin' => (bool) ($hasPin[$profile->getId()] ?? false)
             ];
         }
 
@@ -48,13 +55,20 @@ final class ProfileService
         $profile->setImageUrl($data['imageUrl'] ?? null);
         $profile->setAccount($account);
 
-        if (!empty($data['pin'])) {
-            $this->validatePin($data['pin']);
-            $profile->setPasswordHash(password_hash($data['pin'], PASSWORD_BCRYPT));
+        $pin = $data['pin'] ?? null;
+        if (!empty($pin)) {
+            $this->validatePin($pin);
         }
 
-        $this->entityManager->persist($profile);
-        $this->entityManager->flush();
+        // Profile and PIN together, or neither.
+        $this->entityManager->wrapInTransaction(function () use ($profile, $pin): void {
+            $this->entityManager->persist($profile);
+            $this->entityManager->flush();   // the profile needs its id before the PIN can be set
+
+            if (!empty($pin)) {
+                $this->setPin($profile, $pin);
+            }
+        });
 
         return $profile;
     }
@@ -75,10 +89,16 @@ final class ProfileService
 
         if (isset($data['pin'])) {
             $this->validatePin($data['pin']);
-            $profile->setPasswordHash(password_hash($data['pin'], PASSWORD_BCRYPT));
         }
 
-        $this->entityManager->flush();
+        // Name/picture changes and PIN together, or neither.
+        $this->entityManager->wrapInTransaction(function () use ($profile, $data): void {
+            $this->entityManager->flush();
+
+            if (isset($data['pin'])) {
+                $this->setPin($profile, $data['pin']);
+            }
+        });
 
         return $profile;
     }
@@ -103,6 +123,12 @@ final class ProfileService
     public function verifyOwnership(Profile $profile, UserAccount $user): bool
     {
         return $profile->getAccount()->getId() === $user->getId();
+    }
+
+    // Through the procedure: the API's database account cannot write profile.password_hash itself.
+    private function setPin(Profile $profile, string $pin): void
+    {
+        $this->procedures->execute('sp_set_profile_pin', [$profile->getId(), password_hash($pin, PASSWORD_BCRYPT)]);
     }
 
     private function validatePin(string $pin): void

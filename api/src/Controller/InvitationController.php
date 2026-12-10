@@ -61,7 +61,12 @@ final class InvitationController extends AbstractController
         if (!$inviteeAccount) {
             return $this->json(['error' => 'Please create an account first with this email'], 400);
         }
-        $invitationService->acceptInvitation($invitation, $inviteeAccount);
+        try {
+            $invitationService->acceptInvitation($invitation, $inviteeAccount);
+        } catch (\RuntimeException $e) {
+            // e.g. accepted a moment ago from another device: the procedure refuses the second accept
+            return $this->json(['error' => $e->getMessage()], 409);
+        }
         return $this->json(['message' => 'Invitation accepted. You both get 10% off!', 'discount' => '10% for 2 months', 'validUntil' => $invitation->getDiscountValidUntil()->format('d-m-Y')]);
     }
 
